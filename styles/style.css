@@ -1,0 +1,31 @@
+:root {
+    --color-body: #B6AEA7;
+    --color-wrapper: #E1D4C9;
+    --color-container: #665F55;
+    --color-backdrop: #666564;
+    --color-text-dark: #403F3D;
+    --color-text-light: #E1D4C9;
+    --color-text-accent: #B0907A;
+    --color-border-dark: #665F55;
+    --color-border-light: #C1B6AD;
+}
+html {
+    scroll-behavior: smooth;
+  }
+body {
+    background-color: var(--color-body);
+    font-family: 'Inter';
+    font-size: 16px;
+}
+
+.wrapper {
+    max-width: 1440px;
+    padding: 0 40px;
+    margin: 0 auto;
+    background-color: var(--color-wrapper);
+}
+
+.logo {
+    width: 100px;
+    height: 60px;
+}

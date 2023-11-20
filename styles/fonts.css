@@ -1,0 +1,31 @@
+/* inter-regular - latin */
+@font-face {
+    font-display: swap;  
+    font-family: 'Inter';
+    font-style: normal;
+    src: url('../assets/fonts/inter-v13-latin-regular.woff2') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  
+  @font-face {
+    font-display: swap;  
+    font-family: 'Inter-bold';
+    src: url('../assets/fonts/Inter-SemiBold.otf') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  
+  @font-face {
+    font-display: swap;
+    /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter-italic';
+    src: url('../assets/fonts/Inter-Italic.otf') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }
+  
+  @font-face {
+    font-display: swap;
+    /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+    font-family: 'Inter-bold-italic';
+    src: url('../assets/fonts/Inter-SemiBoldItalic.otf') format('woff2');
+    /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+  }

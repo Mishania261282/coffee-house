@@ -1,0 +1,60 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+h4,
+p,
+figure,
+blockquote,
+dl,
+dd,
+input {
+    margin: 0;
+    padding: 0;
+}
+
+ul[role='list'],
+ol[role='list'] {
+    list-style: none;
+}
+
+li {
+    list-style: none;
+}
+
+a {
+    text-decoration: none;
+}
+
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+a {
+    background: transparent;
+    color: #000;
+}
+
+a:active,
+a:hover {
+    outline: 0
+}
+
+a:not([class]) {
+    text-decoration-skip-ink: auto;
+}
+
+button {
+    margin: 0;
+    padding: 0;
+    border: none;
+}

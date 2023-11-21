@@ -1,0 +1,79 @@
+.mobile-app__wrapper {
+    padding-bottom: 96px;
+}
+
+.mobile-app__container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 100px;
+}
+
+.mobile-app__offer {
+    display: flex;
+    flex-direction: column;    
+}
+
+.offer {
+    padding-top: 145px;
+}
+
+.offer__title {
+    font-size: 60px;
+    line-height: 75px;
+    margin-bottom: 40px;
+    font-family: "Inter-bold";    
+}
+
+.offer__title span {
+    color: var(--color-text-accent);
+    font-family: "Inter-bold-italic";
+}
+
+.offer__text {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    margin-bottom: 39px;
+}
+
+.offer__buttons {
+    display: flex;
+    max-width: 420px;
+    justify-content: space-between;
+}
+
+.offer__button {
+    width: 200px;
+    height: 64px;
+    border-radius: 100px;
+    border: 1px solid var(--color-border-dark);
+    background: transparent;
+    font-family: "Inter-bold";
+    color: var(--color-text-dark);
+    cursor: pointer;
+    transition:all 1s;
+    text-align: left;
+    padding: 3px 23px 12px;
+}
+
+.offer__button:hover {
+    background-color: var(--color-text-dark);
+    color: var(--color-text-light);
+}
+.offer__button sub {
+    display: inline-block;
+    padding-left: 8px;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    text-align: left;
+    vertical-align: bottom;
+}
+
+.offer__button_google p {    
+    padding-left: 5px;    
+}
+
+.offer__button span {
+    font-size: 10px;
+    line-height: 14px;
+}
+

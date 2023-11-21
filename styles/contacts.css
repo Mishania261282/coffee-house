@@ -1,0 +1,109 @@
+.contacts__wrapper {
+    padding-bottom: 100px;
+}
+.contacts__container {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 100px;
+    background: var(--color-container);
+    padding: 100px;
+    border-radius: 40px;
+}
+.contacts__offer {
+}
+
+.contacts__offer-title {
+    font-size: 60px;
+    line-height: 75px;
+    margin-bottom: 40px;
+    letter-spacing: 0.2px;
+    color: var(--color-text-light);
+}
+.contacts__offer-title span{
+    color: var(--color-text-accent);
+    font-style: italic;
+}
+.social-icons {
+    display: flex;
+    justify-content: space-between;
+    width: 204px;
+}
+.icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border:1px solid var(--color-border-light);  
+    display: flex;
+    justify-content: center;
+    align-items: center;       
+}
+.icon:hover{
+    background-color: var(--color-text-light);
+
+}
+
+.icon__link{    
+    padding: 20px;
+    color: var(--color-text-light);
+}
+.icon:hover .icon__link{
+    color: var(--color-container);
+}
+
+.contacts__info {
+   padding: 33px 0px;
+}
+.info {
+    font-weight: bold;
+    color: var(--color-text-light);
+}
+.info__title {
+    font-size: 24px;
+    line-height: 30px;
+    margin-bottom: 37px;    
+}
+.info__contacts a{
+    position: relative;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: inherit;
+}
+.info__contacts a::before{
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 2px;
+    left: 0;
+    bottom: -10px;    
+    transition: 0.8s;
+    transform: scale(0);    
+    left: -23px;
+    background: var(--color-text-light);
+}
+.info__contacts a:hover:before{
+    transform: scale(1);
+}
+.contacts__adress {
+    margin-bottom: 20px;
+}
+.info__contacts h4{    
+    letter-spacing: 0.2px;
+}
+.info__contacts h4::before{
+    margin-right: 4px;
+}
+.contacts__adress::before {
+    content: url(../assets/icons/pin.svg);
+}
+.contacts__phone {
+    margin-bottom: 20px;
+}
+.contacts__phone::before {
+    content: url(../assets/icons/phone.svg);
+}
+.contacts__clock {
+}
+.contacts__clock::before {
+    content: url(../assets/icons/clock.svg);
+    vertical-align: middle;
+}

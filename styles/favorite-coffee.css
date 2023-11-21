@@ -1,0 +1,123 @@
+.favorite-coffee__wrapper{
+    padding-bottom: 100px;
+}
+
+.favorite-coffee__title {
+    font-feature-settings: 'clig' off, 'liga' off;
+    text-align: center;
+    font-family: "Inter-bold";
+    padding-bottom: 40px;
+    font-size: 60px;
+    line-height: 75px;     
+    letter-spacing: 0.16px;
+}
+
+.favorite-coffee__title span {
+    font-family: 'Inter-bold-italic';
+    color: var(--color-text-accent);
+}
+
+.slider {
+    max-width: 100%;
+    display: flex;
+    justify-content: space-between;    
+}
+.slide__wrapper{
+    margin-bottom: 40px;
+}
+.slider__button{
+    margin-top: 292px;
+    margin-right: 4px;
+    margin-left: 4px;
+}
+
+.slider__button_prev {
+    width: 60px;
+    height: 60px;
+    border: solid 1px #403F3D;
+    border-radius: 50%;
+    background: url(../assets/icons/arrow-left.svg) no-repeat center;
+    transition: all 0.2s;
+}
+.slider__button_prev:hover {
+    border: none;    
+    background: var(--color-container) url(../assets/icons/arrow-left2.svg) no-repeat center;
+    cursor: pointer;
+}
+.slider__button_next {
+    width: 60px;
+    height: 60px;
+    border: solid 1px black;
+    border-radius: 50%;
+    background: url(../assets/icons/arrow-right.svg) no-repeat center;
+}
+.slider__button_next:hover {
+    border: none;    
+    background: var(--color-container) url(../assets/icons/arrow-right2.svg) no-repeat center;
+    cursor: pointer;
+}
+
+.slider__container {
+    width: 1152px;
+    display: inline-block;
+    overflow: hidden;
+}
+
+.slider__line {
+    width: 3456px;
+    display: flex;
+}
+
+.slide {
+    width: 1152px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.slide__wrapper {
+    max-width: 480px;
+}
+
+.slide__img {
+    height: 480px;
+    margin-bottom: 18px;
+}
+.slide__description{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+}
+.slide__title{
+    padding-bottom: 1rem;
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    font-family: "Inter-bold";
+}
+.slide__text{
+    padding-bottom: 1rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+}
+.slide__price{
+    font-size: 1.5rem;
+    line-height: 1.875rem;
+    font-weight: bold;
+}
+
+.slider__dots {
+    width: 144px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+
+}
+.slider__dot {
+    width: 40px;
+    height: 4px;
+    background-color: var(--color-border-light);
+}
+.slider__dot_active{
+    background-color: var(--color-border-dark);
+}

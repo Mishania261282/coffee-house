@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="./styles/reset.css">
     <link rel="stylesheet" href="./styles/header.css">
     <link rel="stylesheet" href="./styles/enjoy.css">
+    <link rel="stylesheet" href="./styles/favorite-coffee.css">
     <title>Coffee-house</title>
 </head>
 <body>
@@ -63,6 +64,78 @@
         </div>
     </section>
     <!-- end Enjoy -->
-    
+        <!-- start Favorite Coffee -->
+        <section class="favorite-coffee">
+            <div class="favorite-coffee__wrapper wrapper">
+                <h2 id="favorite-coffee" class="favorite-coffee__title">
+                    Choose your <span>favorite</span> coffee
+                </h2>
+                <div class="slider slider__wrapper">
+                    <button class="slider__button slider__button_prev"></button>
+                    <div class="slider__container">
+                        <div class="slider__line">
+                            <div class="slide">
+                                <div class="slide__wrapper">
+                                    <img src="./assets/images/coffee-slider-1.png" alt="slide" class="slide__img">
+                                    <div class="slide__description">
+                                        <h3 class="slide__title">
+                                            S’mores Frappuccino
+                                        </h3>
+                                        <p class="slide__text">
+                                            This new drink takes an espresso and mixes it with brown sugar and cinnamon
+                                            before being topped with oat milk.
+                                        </p>
+                                        <span class="slide__price">
+                                            $5.50
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide__wrapper">
+                                    <img src="./assets/images/coffee-slider-2.png" alt="slide" class="slide__img">
+                                    <div class="slide__description">
+                                        <h3 class="slide__title">
+                                            Caramel Macchiato
+                                        </h3>
+                                        <p class="slide__text">
+                                            Fragrant and unique classic espresso with rich caramel-peanut syrup, with cream
+                                            under whipped thick foam.
+                                        </p>
+                                        <span class="slide__price">
+                                            $5.00
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="slide">
+                                <div class="slide__wrapper">
+                                    <img src="./assets/images/coffee-slider-3.png" alt="slide" class="slide__img">
+                                    <div class="slide__description">
+                                        <h3 class="slide__title">
+                                            Ice coffee
+                                        </h3>
+                                        <p class="slide__text">
+                                            A popular summer drink that tones and invigorates. Prepared from coffee, milk
+                                            and ice.
+                                        </p>
+                                        <span class="slide__price">
+                                            $4.50
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="slider__button slider__button_next"></button>
+                </div>
+                <div class="slider__dots">
+                    <div class="slider__dot slider__dot_active"></div>
+                    <div class="slider__dot"></div>
+                    <div class="slider__dot"></div>
+                </div>    
+            </div>    
+        </section>
+        <!--end favorite Coffee-->
 </body>
 </html>

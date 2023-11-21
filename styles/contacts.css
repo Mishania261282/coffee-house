@@ -81,16 +81,18 @@
 .info__contacts a:hover:before{
     transform: scale(1);
 }
-.contacts__adress {
-    margin-bottom: 20px;
+.contacts__address {
+    margin-bottom: 18px;
 }
 .info__contacts h4{    
+    font-family: "Inter";
+    line-height: 24px;
     letter-spacing: 0.2px;
 }
 .info__contacts h4::before{
     margin-right: 4px;
 }
-.contacts__adress::before {
+.contacts__address::before {
     content: url(../assets/icons/pin.svg);
 }
 .contacts__phone {

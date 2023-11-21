@@ -10,7 +10,8 @@
 }
 
 .header__navigation a::after,
-.coffee-menu a::after {
+.coffee-menu a::after
+ {
     content: "";
     position: absolute;
     width: 100%;
@@ -20,9 +21,6 @@
     background-color: var(--color-text-dark);
     transition: 0.8s;
     transform: scale(0);
-}
-.coffee-menu a.active::after{
-    transform: scale(1);
 }
 
 .header__wrapper a:hover::after {

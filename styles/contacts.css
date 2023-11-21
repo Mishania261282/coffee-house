@@ -11,10 +11,10 @@
 }
 
 .contacts__offer-title {
+    font-family: "Inter-bold";
     font-size: 60px;
     line-height: 75px;
-    margin-bottom: 40px;
-    letter-spacing: 0.2px;
+    margin-bottom: 40px;    
     color: var(--color-text-light);
 }
 .contacts__offer-title span{
@@ -56,6 +56,7 @@
     color: var(--color-text-light);
 }
 .info__title {
+    font-family: "Inter-bold";
     font-size: 24px;
     line-height: 30px;
     margin-bottom: 37px;    
@@ -69,13 +70,12 @@
 .info__contacts a::before{
     content: "";
     position: absolute;
-    width: 120%;
+    width: 100%;
     height: 2px;
     left: 0;
     bottom: -10px;    
     transition: 0.8s;
     transform: scale(0);    
-    left: -23px;
     background: var(--color-text-light);
 }
 .info__contacts a:hover:before{
@@ -87,22 +87,20 @@
 .info__contacts h4{    
     font-family: "Inter";
     line-height: 24px;
-    letter-spacing: 0.2px;
+    letter-spacing: 0.17px;
 }
+.info__contacts span{
+    margin-left: 5px;
+ }
 .info__contacts h4::before{
     margin-right: 4px;
 }
-.contacts__address::before {
-    content: url(../assets/icons/pin.svg);
+.contacts__address {
+    
 }
 .contacts__phone {
-    margin-bottom: 20px;
+    margin-bottom: 19px;
 }
-.contacts__phone::before {
-    content: url(../assets/icons/phone.svg);
-}
-
-.contacts__clock::before {
-    content: url(../assets/icons/clock.svg);
-    vertical-align: middle;
+.contacts__clock {
+    
 }

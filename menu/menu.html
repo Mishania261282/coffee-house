@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="../styles/fonts.css">
+    <link rel="stylesheet" href="../styles/style.css">
+    <link rel="stylesheet" href="../styles/reset.css">
+    <link rel="stylesheet" href="../styles/header.css">
+    <link rel="stylesheet" href="./menu.css">
+    <link rel="stylesheet" href="../styles/contacts.css">
+    <link rel="icon" href="../assets/icons/favicon.ico" type="image/x-icon">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- start Header -->
+    <header class="header">
+        <div class="header__wrapper wrapper">
+            <h1 class="logo">
+                <a href="../index.html">
+                    <img src="../assets/icons/logo.svg" alt="logo">
+                </a>
+            </h1>
+            <nav class="header__navigation">
+                <ul class="navigation">
+                    <li class="navigation__item"><a href="#">Favorite coffee</a></li>
+                    <li class="navigation__item"><a href="#">About</a></li>
+                    <li class="navigation__item"><a href="#">Mobile app</a></li>
+                    <li class="navigation__item"><a href="#">Contact us</a></li>
+                </ul>
+            </nav>
+            <div class="coffee-menu">
+                <a href="#" class="active">
+                    <span class="coffee-menu__title">
+                        Menu
+                    </span>
+                    <img src="../assets/icons/coffee-cup.svg" alt="coffee-cup" class="coffee-menu__img">
+                </a>
+            </div>
+        </div>
+    </header>
+    <!-- end Header -->
+    <!--start menu-->
+    <section class="menu">
+        <div class="menu__wrapper wrapper">
+            <div class="menu__offer offer">
+                <h2 class="offer__title">
+                    Behind each of our cups<br> hides an <span>amazing surprise</span>
+                </h2>
+                <ul class="offer__tabs">
+                    <li data-tab="tab-1" class="tab tab_active">
+                        <div class="tab__icon tab__icon_active">
+                           <img src="../assets/images/icon-coffee.png" alt="coffee">                               
+                        </div>
+                        <h4 class="tab__text">
+                            Coffee
+                        </h4>
+                    </li>
+                    <li data-tab="tab-2" class="tab">
+                        <div class="tab__icon">                            
+                                <img src="../assets/images/icon-tea.png" alt="tea">
+                        </div>
+                        <h4 class="tab__text">
+                            Tea
+                        </h4>
+                    </li>
+                    <li data-tab="tab-3" class="tab">
+                        <div class="tab__icon">                               
+                            <img src="../assets/images/icon-cake.png" alt="dessert">
+                        </div>
+                        <h4 class="tab__text">
+                            Dessert
+                        </h4>
+                    </li>
+                </ul>
+                <div class="offer__grid grid">
+                    <div id="tab-1" class="grid__container active">
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-1.png" alt="coffe1">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Irish coffee
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Fragrant black coffee with Jameson Irish whiskey and whipped milk
+                                    </h4>
+                                </div>
+                                <h4 class="item__price">
+                                    $7.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-2.png" alt="coffe2">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Kahlua coffee
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Classic coffee with milk and Kahlua liqueur under a cap of frothed milk
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $7.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-3.png" alt="coffe3">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Honey raf
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Espresso with frothed milk, cream and aromatic honey
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-4.png" alt="coffe4">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Ice cappuccino
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Cappuccino with soft thick foam in summer version with ice
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-5.png" alt="coffe5">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Espresso
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Classic black coffee    
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $4.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-6.png" alt="coffe6">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Latte
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Espresso coffee with the addition of steamed milk and dense milk foam
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-7.png" alt="coffe7">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Latte macchiato
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Espresso with frothed milk and chocolate
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/coffee-8.png" alt="coffe8">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Coffee with cognac
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Fragrant black coffee with cognac and whipped cream
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $6.50
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab-2" class="grid__container">
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/tea-1.png" alt="tea1">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Moroccan
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Fragrant black tea with the addition of tangerine, cinnamon, honey, lemon and mint
+                                    </h4>
+                                </div>
+                                <h4 class="item__price">
+                                    $4.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/tea-2.png" alt="tea2">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Ginger
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Original black tea with fresh ginger, lemon and honey
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/tea-3.png" alt="tea3">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Cranberry
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Invigorating black tea with cranberry and honey
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/tea-4.png" alt="tea4">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Sea buckthorn
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Toning sweet black tea with sea buckthorn, fresh thyme and cinnamon
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.50
+                                </h4>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div id="tab-3" class="grid__container">
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="../assets/images/dessert-1.png" alt="dessert1">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Marble cheesecake
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Philadelphia cheese with lemon zest on a light sponge cake and red currant jam
+                                    </h4>
+                                </div>
+                                <h4 class="item__price">
+                                    $3.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-2.png" alt="dessert2">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Red velvet
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Layer cake with cream cheese frosting
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $4.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-3.png" alt="dessert3">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Cheesecakes
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Soft cottage cheese pancakes with sour cream and fresh berries and sprinkled with powdered sugar
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $4.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-4.png" alt="dessert4">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Creme brulee
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Delicate creamy dessert in a caramel basket with wild berries
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $4.00
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-5.png" alt="dessert5">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Pancakes
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Tender pancakes with strawberry jam and fresh strawberries    
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $4.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-6.png" alt="dessert6">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Honey cake
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Classic honey cake with delicate custard
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $4.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-7.png" alt="dessert7">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Chocolate cake
+                                    </h3>
+                                    <h4 class="item__text">
+                                        Cake with hot chocolate filling and nuts with dried apricots
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $5.50
+                                </h4>
+                            </div>
+                        </div>
+                        <div class="grid__item item">
+                            <div class="item__image image">
+                                <div class="image__container">
+                                    <img src="./assets/images/dessert-8.png" alt="dessert8">
+                                </div>
+                            </div>
+                            <div class="item__description">
+                                <div class="item__content">
+                                    <h3 class="item__title">
+                                        Black forest
+                                    </h3>
+                                    <h4 class="item__text">
+                                        A combination of thin sponge cake with cherry jam and light chocolate mousse
+                                    </h4>                                
+                                </div>
+                                <h4 class="item__price">
+                                    $6.50
+                                </h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- end menu -->
+    <!--start contacts-->
+    <section class="contacts">
+        <div class="contacts__wrapper wrapper">
+            <div class="contacts__container">
+                <div class="contacts__offer">
+                    <h3 class="contacts__offer-title">
+                        Sip, Savor, Smile.<br> <span>It’s coffee time!</span>
+                    </h3>
+                    <div class="social-icons">
+                        <div class="icon-twitter icon">
+                            <a class="icon__link" href="">
+                                <svg width="24" height="24" viewbox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M23 3.01006C23 3.01006 20.9821 4.20217 19.86 4.54006C19.2577 3.84757 18.4573 3.35675 17.567 3.13398C16.6767 2.91122 15.7395 2.96725 14.8821 3.29451C14.0247 3.62177 13.2884 4.20446 12.773 4.96377C12.2575 5.72309 11.9877 6.62239 12 7.54006V8.54006C10.2426 8.58562 8.50127 8.19587 6.93101 7.4055C5.36074 6.61513 4.01032 5.44869 3 4.01006C3 4.01006 -1 13.0101 8 17.0101C5.94053 18.408 3.48716 19.109 1 19.0101C10 24.0101 21 19.0101 21 7.51006C20.9991 7.23151 20.9723 6.95365 20.92 6.68006C21.9406 5.67355 23 3.01006 23 3.01006Z"
+                                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="icon-insta icon">
+                            <a class="icon__link" href="">
+                                <svg width="24" height="24" viewbox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M12 16C14.2091 16 16 14.2091 16 12C16 9.79086 14.2091 8 12 8C9.79086 8 8 9.79086 8 12C8 14.2091 9.79086 16 12 16Z"
+                                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                                    <path
+                                        d="M3 16V8C3 5.23858 5.23858 3 8 3H16C18.7614 3 21 5.23858 21 8V16C21 18.7614 18.7614 21 16 21H8C5.23858 21 3 18.7614 3 16Z"
+                                        stroke="currentColor" />
+                                    <path d="M17.5 6.51L17.51 6.49889" stroke="currentColor" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                        <div class="icon-facebook icon">
+                            <a class="icon__link" href="">
+                                <svg width="24" height="24" viewbox="0 0 24 24" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M17 2H14C12.6739 2 11.4021 2.52678 10.4645 3.46447C9.52678 4.40215 9 5.67392 9 7V10H6V14H9V22H13V14H16L17 10H13V7C13 6.73478 13.1054 6.48043 13.2929 6.29289C13.4804 6.10536 13.7348 6 14 6H17V2Z"
+                                        stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="contacts__info info">
+                    <div class="info__title">
+                        Contact us
+                    </div>
+                    <div class="info__contacts">
+                        <h4 class="contacts__adress">
+                            <a href="https://yandex.by/maps/org/kofeynya_26/9334305845/?ll=27.622830%2C53.911192&mode=search&sll=27.556912%2C53.911168&text=%D0%9A%D0%BE%D1%84%D0%B5%D0%B9%D0%BD%D0%B8&z=12">
+                                8558 Green Rd., LA
+                            </a>
+                        </h4>
+                        <h4 class="contacts__phone">
+                            <a href="tel:+1(603)555-0123">
+                                +1 (603) 555-0123
+                            </a>
+                        </h4>
+                        <h4 class="contacts__clock">
+                            Mon-Sat: 9:00 AM – 23:00 PM
+                        </h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!--end contacts-->
+</body>
+
+</html>

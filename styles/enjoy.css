@@ -3,6 +3,7 @@
 }
 .enjoy__container{
     padding: 100px 100px;
+    border-radius: 40px;
     background: url(../assets/images/header-container.png) no-repeat;    
 }
 

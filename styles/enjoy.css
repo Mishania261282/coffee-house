@@ -58,7 +58,7 @@
 .enjoy__offer-submit::after {
     position: absolute;
     content: "";
-    background: no-repeat 120px/auto url(../assets/icons/coffee-cup.svg);
+    background: no-repeat 117px/auto url(../assets/icons/coffee-cup.svg);
     right: 0;
     left: 0;
     top: 0;
@@ -78,5 +78,5 @@
 }
 
 .enjoy__offer-submit:hover span {
-    transform: translateX(-8px);
+    transform: translateX(-13px);
 }

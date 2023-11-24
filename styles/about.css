@@ -37,6 +37,7 @@
 .about__images-container {
     overflow: hidden;
     border-radius: 20px;
+    text-align: center;
 }
 
 .about__image {     

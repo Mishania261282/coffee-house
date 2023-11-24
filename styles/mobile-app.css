@@ -1,5 +1,5 @@
 .mobile-app__wrapper {
-    padding-bottom: 96px;
+    padding-bottom: 94px;
 }
 
 .mobile-app__container {
@@ -23,7 +23,7 @@
 .offer__title {
     font-size: 60px;
     line-height: 75px;
-    margin-bottom: 40px;
+    margin-bottom: 38px;
     font-family: "Inter-bold";    
 }
 
@@ -69,6 +69,9 @@
     line-height: 1.5rem;
     text-align: left;
     vertical-align: bottom;
+}
+.offer__button_google sub {    
+    padding-left: 6px;    
 }
 
 .offer__button_google p {    

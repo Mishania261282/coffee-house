@@ -41,7 +41,7 @@
 }
 
 .icon__link{    
-    padding: 20px;
+    padding: 24px 20px 20px;
     color: var(--color-text-light);
 }
 .icon:hover .icon__link{
@@ -52,7 +52,7 @@
    padding: 33px 0px;
 }
 .info {
-    font-weight: bold;
+    font-family: "Inter-bold";
     color: var(--color-text-light);
 }
 .info__title {
@@ -82,25 +82,22 @@
     transform: scale(1);
 }
 .contacts__address {
-    margin-bottom: 18px;
+    display: inline-block;
+    margin-bottom: 18px;    
 }
-.info__contacts h4{    
-    font-family: "Inter";
+.info__contacts {    
     line-height: 24px;
-    letter-spacing: 0.17px;
 }
 .info__contacts span{
     margin-left: 5px;
- }
+}
+.contacts__address span{  
+    margin-left: 3px;  
+    letter-spacing: 0.17px;
+}
 .info__contacts h4::before{
     margin-right: 4px;
 }
-.contacts__address {
-    
-}
 .contacts__phone {
     margin-bottom: 19px;
-}
-.contacts__clock {
-    
 }

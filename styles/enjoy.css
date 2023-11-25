@@ -23,6 +23,7 @@
 }
 
 .enjoy__offer-title span {
+    font-family: "Inter-bold-italic";
     color: var(--color-text-accent);
 }
 

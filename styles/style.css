@@ -14,7 +14,7 @@ html {
     scroll-behavior: smooth;
   }
 body {
-    background-color: var(--color-body);
+    background-color: var(--color-wrapper);
     font-family: 'Inter';
     font-size: 16px;
 }

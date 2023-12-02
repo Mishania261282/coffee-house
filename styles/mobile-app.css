@@ -1,5 +1,5 @@
 .mobile-app__wrapper {
-    padding-bottom: 94px;
+    padding-bottom: 96px;
 }
 
 .mobile-app__container {
@@ -16,14 +16,17 @@
     text-align: center;
 }
 
+.mobile-app__screens img{
+    width: 630px;
+    height: 630px;
+}
 .offer {
     padding-top: 145px;
 }
-
 .offer__title {
     font-size: 60px;
     line-height: 75px;
-    margin-bottom: 38px;
+    margin-bottom: 40px;
     font-family: "Inter-bold";    
 }
 
@@ -58,10 +61,6 @@
     padding: 3px 23px 12px;
 }
 
-.offer__button:hover {
-    background-color: var(--color-text-dark);
-    color: var(--color-text-light);
-}
 .offer__button sub {
     display: inline-block;
     padding-left: 8px;
@@ -84,3 +83,95 @@
     vertical-align: bottom;
 }
 
+@media screen and (max-width: 1320px) {
+    .mobile-app__container {
+        gap: 40px;       
+    }
+}
+@media screen and (max-width: 1120px) {
+    .mobile-app__container {
+        display: block;       
+    }
+    .offer{
+        padding-top: 0;
+        margin-bottom: 100px;
+    }
+}
+@media screen and (max-width: 768px) {
+    .mobile-app__container {
+        display: block;        
+    }
+    
+    .mobile-app__container .offer__title br{
+        display: none;        
+    }
+    .offer__text {        
+        margin-bottom: 39px;
+    }
+}
+@media screen and (max-width: 700px) {
+    .mobile-app__screens img{
+        width: 440px;
+        height: 440px;
+    }
+    .offer__title {
+        font-size: 3rem;
+        line-height: 3.75rem;
+    }    
+}
+@media screen and (max-width: 570px) {
+    .offer__title{
+        font-size: 2.5rem;
+        line-height: 3.1255rem;
+    }
+}
+@media screen and (max-width: 520px) {
+    .mobile-app__screens img{
+        width: 348px;
+        height: 348px;
+    }
+}
+@media screen and (max-width: 490px) {
+    .mobile-app__screens img{
+        width: 348px;
+        height: 348px;
+    }
+    .offer__buttons {
+        display: flex;
+        flex-direction: column;
+        row-gap: 20px;
+    }    
+}
+@media screen and (max-width: 380px) {   
+    .mobile-app__wrapper {
+        padding-bottom: 95px;
+    } 
+    .offer__title {
+        font-size: 32px;
+        line-height: 40px;
+        margin-bottom: 40px;          
+    }
+    .mobile-app__container {
+        display: block;        
+    }
+    .offer{
+        padding-top: 0;
+        margin-bottom: 40px;
+    }
+    .mobile-app__container .offer__title br{
+        display: none;        
+    }    
+}
+
+@media (hover: hover) {   
+    .offer__button:hover {
+        background-color: var(--color-text-dark);
+        color: var(--color-text-light);
+    }    
+}
+@media (min-width: 769px) and (hover: none) { 
+    .offer__button:active {
+        background-color: var(--color-text-dark);
+        color: var(--color-text-light);
+    }
+}

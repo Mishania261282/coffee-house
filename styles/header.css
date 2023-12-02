@@ -4,25 +4,25 @@
     align-items: center;
     padding: 20px 40px;
 }
+
 .header__wrapper a {
     position: relative;
     color: var(--color-text-dark);
 }
 
 /*скрыл добавленное кофе-меню в навигации*/
-.header__navigation .coffee-menu{
+.header__navigation .coffee-menu {
     display: none;
 }
 
 .header__navigation a::after,
-.coffee-menu a::after
- {
+.coffee-menu a::after {
     content: "";
     position: absolute;
     width: 100%;
     height: 2px;
     left: 0;
-    bottom: -5px;    
+    bottom: -5px;
     background-color: var(--color-text-dark);
     transition: 0.8s;
     transform: scale(0);
@@ -31,6 +31,7 @@
 .header__wrapper a:hover::after {
     transform: scale(1);
 }
+
 .navigation {
     display: flex;
     justify-content: space-between;
@@ -47,11 +48,11 @@
     font-weight: 600;
     padding-right: 43px;
 }
-.coffee-menu{
-    
-}
+
+.coffee-menu {}
+
 .coffee-menu__title {
-    padding-right: 5px;    
+    padding-right: 5px;
     font-size: 1rem;
     line-height: 1.5rem;
     font-weight: bold;
@@ -60,4 +61,76 @@
 
 .coffee-menu__img {
     vertical-align: top;
+}
+
+/*burger*/
+
+.burger {
+    display: none;
+    position: relative;
+    width: 44px;
+    height: 44px;
+    border-radius: 100px;
+    border: 1px solid var(--color-border-dark, #665F55);
+    cursor: pointer;
+}
+
+.burger__line {
+    display: inline-block;
+    position: absolute;
+    width: 16px;
+    height: 1.5px;
+    left: 0;
+    transform: translateY(-50%);
+    background-color: var(--color-text-dark, #403F3D);
+}
+
+.burger__line_first {
+    opacity: 1;
+    left: 50%;
+    transform: translate(-50%);
+    top: 16px;
+    transition: 1s;
+}
+
+.burger_active .burger__line_first {
+    opacity: 0;
+}
+
+.burger__line_second {
+    opacity: 1;
+    left: 50%;
+    transform: translate(-50%);
+    top: 24px;
+    transition: 1s;
+}
+
+.burger_active .burger__line_second {
+    opacity: 0;
+}
+
+.burger__line_third {
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%);
+    transition: 1s;
+}
+
+.burger_active .burger__line_third {
+    opacity: 1;
+    transform: translate(-50%) rotate(45deg);
+}
+
+.burger__line_four {
+    opacity: 0;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%);
+    transition: 1s;
+}
+
+.burger_active .burger__line_four {
+    opacity: 1;
+    transform: translate(-50%) rotate(-45deg);
 }

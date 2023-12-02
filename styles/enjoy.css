@@ -77,7 +77,7 @@
 @media screen and (max-width: 796px){
     .enjoy__container{
         padding: 100px 60px; 
-        background: url(../assets/images/container\ hero.png) no-repeat center/cover;
+        background: url(../assets/images/hero.png) no-repeat center/cover;
         
     }
     .enjoy__offer-title span {

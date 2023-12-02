@@ -35,6 +35,7 @@
 .slider__button_prev {
     width: 60px;
     height: 60px;
+    left: 0;
     border: solid 1px #403F3D;
     border-radius: 50%;
     background: url(../assets/icons/arrow-left.svg) no-repeat center;
@@ -44,6 +45,7 @@
 .slider__button_next {
     width: 60px;
     height: 60px;
+    right: 0;
     border: solid 1px black;
     border-radius: 50%;
     background: url(../assets/icons/arrow-right.svg) no-repeat center;

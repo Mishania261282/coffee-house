@@ -28,10 +28,6 @@
     transform: scale(0);
 }
 
-.header__wrapper a:hover::after {
-    transform: scale(1);
-}
-
 .navigation {
     display: flex;
     justify-content: space-between;

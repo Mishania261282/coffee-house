@@ -56,9 +56,7 @@
 .about__image_4 {    
     object-position: 0px -30px; 
 }
-.about__image:hover {
-    transform: scale(1);
-}
+
 @media screen and (max-width: 768px) {
     .about__images {
         grid-template-columns: 1fr;

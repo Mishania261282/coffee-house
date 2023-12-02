@@ -68,18 +68,10 @@
     transition: opacity 0.3s;
 }
 
-.enjoy__offer-submit:hover:after {
-    opacity: 1;
-}
-
 .enjoy__offer-submit span {
     margin: 0 auto;
     display: inline-block;
     transition: all 0.2s;
-}
-
-.enjoy__offer-submit:hover span {
-    transform: translateX(-13px);
 }
 
 @media screen and (max-width: 796px){

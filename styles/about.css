@@ -59,3 +59,68 @@
 .about__image:hover {
     transform: scale(1);
 }
+@media screen and (max-width: 768px) {
+    .about__images {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about__images-left {
+        grid-template-rows: 590px;
+    }
+
+    .about__images-left .about__images-container:nth-child(2) {
+        display: none;
+    }
+
+    .about__images-right {
+        grid-template-rows: 590px;
+    }
+
+    .about__images-right .about__images-container:first-child {
+        display: none;
+    }
+
+    .about__image_2 {
+        display: none;
+    }
+
+    .about__image_3 {
+        display: none;
+    }
+}
+@media screen and (max-width: 700px) {
+    .about__title{
+        font-size: 3rem;
+        line-height: 3.75rem;
+    }
+}
+
+@media screen and (max-width: 570px) {
+    .about__title {
+        font-size: 32px;
+        line-height: 40px;
+    }
+
+    .about__images {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .about__image {
+        object-position: -140px -35px;
+    }
+}
+
+
+@media (hover: hover) {
+    .about__image:hover {
+        transform: scale(1);
+    }
+}
+
+@media (min-width: 769px) and (hover: none) {
+    .about__image:hover {
+        transform: scale(1);
+    }
+}

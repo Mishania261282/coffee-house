@@ -2,8 +2,7 @@
     padding-bottom: 100px;
 }
 
-.favorite-coffee__title {
-    font-feature-settings: 'clig' off, 'liga' off;
+.favorite-coffee__title {    
     text-align: center;
     font-family: "Inter-bold";
     padding-bottom: 40px;
@@ -136,4 +135,92 @@
     background-color: var(--color-border-dark);
     transition: all 2s linear;
     animation: progressBar 3s forwards;
+}
+
+@media screen and (max-width: 768px) {
+    .favorite-coffee__wrapper {
+        padding: 0 35px 100px;
+    }
+
+    .slide__wrapper {
+        max-width: 480px;
+    }
+}
+
+@media screen and (max-width: 700px) {
+    .favorite-coffee__title {
+        font-size: 3rem;
+        line-height: 3.75rem;
+    }
+}
+
+@media screen and (max-width: 570px) {
+    .favorite-coffee__title {
+        font-size: 2.5rem;
+        line-height: 3.1255rem;
+    }
+
+    @media screen and (max-width: 425px) {
+        .favorite-coffee__wrapper button {
+            display: none;
+        }
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .slider__container {
+        height: 532px;
+    }
+
+    .favorite-coffee__title {
+        padding-bottom: 40px;
+        font-size: 32px;
+        line-height: 40px;
+        letter-spacing: 0.16px;
+    }
+
+    .favorite-coffee__wrapper {
+        padding: 0 16px 100px;
+    }
+
+    .slide img {
+        width: 348px;
+        height: 348px;
+    }
+
+    .slide__wrapper {
+        max-width: 348px;
+    }
+}
+
+@media (hover: hover) {
+    .slider__button_prev:hover {
+        border: none;
+        background: var(--color-container) url(../assets/icons/arrow-left2.svg) no-repeat center;
+        cursor: pointer;
+    }
+
+    .slider__button_next:hover {
+        border: none;
+        background: var(--color-container) url(../assets/icons/arrow-right2.svg) no-repeat center;
+        cursor: pointer;
+    }
+}
+
+@media (min-width: 769px) and (hover: none) {
+    .slider__button_prev:hover {
+        border: none;
+        background: var(--color-container) url(../assets/icons/arrow-left2.svg) no-repeat center;
+        cursor: pointer;
+    }
+
+    .slider__button_next:hover {
+        border: none;
+        background: var(--color-container) url(../assets/icons/arrow-right2.svg) no-repeat center;
+        cursor: pointer;
+    }
+
+    .slider:has(.slide__img:hover)+.slider__dots .slider__dot_active:before {
+        animation-play-state: paused;
+    }
 }

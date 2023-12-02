@@ -9,6 +9,11 @@
     color: var(--color-text-dark);
 }
 
+/*скрыл добавленное кофе-меню в навигации*/
+.header__navigation .coffee-menu{
+    display: none;
+}
+
 .header__navigation a::after,
 .coffee-menu a::after
  {

@@ -92,59 +92,57 @@
             <div class="slider slider__wrapper">
                 <button class="slider__button slider__button_prev"></button>
                 <div class="slider__container">
-                    <div class="slider__line">
-                        <div class="slide">
-                            <div class="slide__wrapper">
-                                <img src="./assets/images/coffee-slider-1.png" alt="slide" class="slide__img">
-                                <div class="slide__description">
-                                    <h3 class="slide__title">
-                                        S’mores Frappuccino
-                                    </h3>
-                                    <p class="slide__text">
-                                        This new drink takes an espresso and mixes it with brown sugar and cinnamon
-                                        before being topped with oat milk.
-                                    </p>
-                                    <span class="slide__price">
-                                        $5.50
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <div class="slide__wrapper">
-                                <img src="./assets/images/coffee-slider-2.png" alt="slide" class="slide__img">
-                                <div class="slide__description">
-                                    <h3 class="slide__title">
-                                        Caramel Macchiato
-                                    </h3>
-                                    <p class="slide__text">
-                                        Fragrant and unique classic espresso with rich caramel-peanut syrup, with cream
-                                        under whipped thick foam.
-                                    </p>
-                                    <span class="slide__price">
-                                        $5.00
-                                    </span>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="slide">
-                            <div class="slide__wrapper">
-                                <img src="./assets/images/coffee-slider-3.png" alt="slide" class="slide__img">
-                                <div class="slide__description">
-                                    <h3 class="slide__title">
-                                        Ice coffee
-                                    </h3>
-                                    <p class="slide__text">
-                                        A popular summer drink that tones and invigorates. Prepared from coffee, milk
-                                        and ice.
-                                    </p>
-                                    <span class="slide__price">
-                                        $4.50
-                                    </span>
-                                </div>
+                    <div data-key="0" class="slide passive"><!--passive потом убрать-->
+                        <div class="slide__wrapper">
+                            <img src="./assets/images/coffee-slider-3.png" alt="slide" class="slide__img">
+                            <div class="slide__description">
+                                <h3 class="slide__title">
+                                    Ice coffee
+                                </h3>
+                                <p class="slide__text">
+                                    A popular summer drink that tones and invigorates. Prepared from coffee, milk
+                                    and ice.
+                                </p>
+                                <span class="slide__price">
+                                    $4.50
+                                </span>
                             </div>
                         </div>
                     </div>
+                    <div data-key="1" class="slide active"> <!--active потом убрать-->
+                        <div class="slide__wrapper">
+                            <img src="./assets/images/coffee-slider-1.png" alt="slide" class="slide__img">
+                            <div class="slide__description">
+                                <h3 class="slide__title">
+                                    S’mores Frappuccino
+                                </h3>
+                                <p class="slide__text">
+                                    This new drink takes an espresso and mixes it with brown sugar and cinnamon
+                                    before being topped with oat milk.
+                                </p>
+                                <span class="slide__price">
+                                    $5.50
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-key="2" class="slide passive"><!--passive потом убрать-->
+                        <div class="slide__wrapper">
+                            <img src="./assets/images/coffee-slider-2.png" alt="slide" class="slide__img">
+                            <div class="slide__description">
+                                <h3 class="slide__title">
+                                    Caramel Macchiato
+                                </h3>
+                                <p class="slide__text">
+                                    Fragrant and unique classic espresso with rich caramel-peanut syrup, with cream
+                                    under whipped thick foam.
+                                </p>
+                                <span class="slide__price">
+                                    $5.00
+                                </span>
+                            </div>
+                        </div>
+                    </div>                    
                 </div>
                 <button class="slider__button slider__button_next"></button>
             </div>
@@ -295,10 +293,16 @@
                         <h4 class="contacts__address">
                             <a target="_blank"
                                 href="https://www.google.by/maps/place/CAFE+BACARO,+%D0%9A%D0%B0%D1%84%D0%B5+%D0%91%D0%B0%D0%BA%D0%B0%D1%80%D0%BE/@53.9392614,27.5565381,14z/data=!4m10!1m2!2m1!1z0LrQsNGE0LU!3m6!1s0x46dbcf28205027fb:0x3027fc1bf13dc38b!8m2!3d53.9392614!4d27.5946469!15sCgjQutCw0YTQtVoKIgjQutCw0YTQtZIBBGNhZmXgAQA!16s%2Fg%2F11lh2wjhd4?entry=ttu">
-                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M16.6663 8.33329C16.6663 12.0152 9.99967 18.3333 9.99967 18.3333C9.99967 18.3333 3.33301 12.0152 3.33301 8.33329C3.33301 4.65139 6.31778 1.66663 9.99967 1.66663C13.6816 1.66663 16.6663 4.65139 16.6663 8.33329Z" stroke="#E1D4C9" stroke-width="1.5"/>
-                                    <path d="M10.0003 9.16667C10.4606 9.16667 10.8337 8.79357 10.8337 8.33333C10.8337 7.8731 10.4606 7.5 10.0003 7.5C9.54009 7.5 9.16699 7.8731 9.16699 8.33333C9.16699 8.79357 9.54009 9.16667 10.0003 9.16667Z" fill="#E1D4C9" stroke="#E1D4C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>                                    
+                                <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path
+                                        d="M16.6663 8.33329C16.6663 12.0152 9.99967 18.3333 9.99967 18.3333C9.99967 18.3333 3.33301 12.0152 3.33301 8.33329C3.33301 4.65139 6.31778 1.66663 9.99967 1.66663C13.6816 1.66663 16.6663 4.65139 16.6663 8.33329Z"
+                                        stroke="#E1D4C9" stroke-width="1.5" />
+                                    <path
+                                        d="M10.0003 9.16667C10.4606 9.16667 10.8337 8.79357 10.8337 8.33333C10.8337 7.8731 10.4606 7.5 10.0003 7.5C9.54009 7.5 9.16699 7.8731 9.16699 8.33333C9.16699 8.79357 9.54009 9.16667 10.0003 9.16667Z"
+                                        fill="#E1D4C9" stroke="#E1D4C9" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
+                                </svg>
                                 <span>8558 Green Rd., <span>LA</span></span>
                             </a>
                         </h4>
@@ -311,23 +315,28 @@
                                         stroke="#E1D4C9" stroke-width="1.5" stroke-linecap="round"
                                         stroke-linejoin="round" />
                                 </svg>
-                                <span>+1 (603) 555-0123</span> 
+                                <span>+1 (603) 555-0123</span>
                             </a>
                         </h4>
                         <h4 class="contacts__clock">
-                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <svg width="20" height="20" viewBox="0 0 20 20" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
                                 <g clip-path="url(#clip0_217_1736)">
-                                <path d="M10 5L10 10L15 10" stroke="#E1D4C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M10.0003 18.3333C14.6027 18.3333 18.3337 14.6023 18.3337 9.99996C18.3337 5.39759 14.6027 1.66663 10.0003 1.66663C5.39795 1.66663 1.66699 5.39759 1.66699 9.99996C1.66699 14.6023 5.39795 18.3333 10.0003 18.3333Z" stroke="#E1D4C9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M10 5L10 10L15 10" stroke="#E1D4C9" stroke-width="1.5"
+                                        stroke-linecap="round" stroke-linejoin="round" />
+                                    <path
+                                        d="M10.0003 18.3333C14.6027 18.3333 18.3337 14.6023 18.3337 9.99996C18.3337 5.39759 14.6027 1.66663 10.0003 1.66663C5.39795 1.66663 1.66699 5.39759 1.66699 9.99996C1.66699 14.6023 5.39795 18.3333 10.0003 18.3333Z"
+                                        stroke="#E1D4C9" stroke-width="1.5" stroke-linecap="round"
+                                        stroke-linejoin="round" />
                                 </g>
                                 <defs>
-                                <clipPath id="clip0_217_1736">
-                                <rect width="20" height="20" fill="white"/>
-                                </clipPath>
+                                    <clipPath id="clip0_217_1736">
+                                        <rect width="20" height="20" fill="white" />
+                                    </clipPath>
                                 </defs>
-                                </svg>
-                                
-                            <span>Mon-Sat: 9:00 AM – 23:00 PM</span> 
+                            </svg>
+
+                            <span>Mon-Sat: 9:00 AM – 23:00 PM</span>
                         </h4>
                     </div>
                 </div>

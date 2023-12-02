@@ -18,17 +18,19 @@
 }
 
 .slider {
-    max-width: 100%;
-    display: flex;
-    justify-content: space-between;    
+    max-width: 100%;     
 }
-.slide__wrapper{
+.slider__wrapper{
+    position: relative;
     margin-bottom: 40px;
+    gap: 40px;    
 }
 .slider__button{
-    margin-top: 292px;
-    margin-right: 4px;
-    margin-left: 4px;
+    position: absolute;
+    margin: 0 4px;
+    top: 50%;
+    transform: translateY(-52%);
+    z-index: 5;
 }
 
 .slider__button_prev {
@@ -58,22 +60,27 @@
 }
 
 .slider__container {
-    width: 1152px;
+    width: 100%;
     display: inline-block;
+    position: relative;
     overflow: hidden;
-}
-
-.slider__line {
-    width: 3456px;
-    display: flex;
+    height: 640px;
 }
 
 .slide {
-    width: 1152px;
+    position: absolute;
+    width: 100%;
     display: flex;
-    flex-direction: column;
-    justify-content: center;
+    flex-direction: column;    
     align-items: center;
+    transition: left 1s;
+}
+/*.slide.active удалить потом*/
+.slide.active {
+    z-index: 5;
+}
+.slide.passive {
+    z-index: -5;
 }
 
 .slide__wrapper {
@@ -114,10 +121,19 @@
 
 }
 .slider__dot {
+    position: relative;
     width: 40px;
     height: 4px;
     background-color: var(--color-border-light);
 }
-.slider__dot_active{
+.slider__dot.slider__dot_active:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;/*потом убрать на 0*/
     background-color: var(--color-border-dark);
+    transition: all 2s linear;
+    animation: progressBar 3s forwards;
 }

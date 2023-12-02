@@ -17,6 +17,12 @@
     transform: scale(1);
 }
 
+.offer{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+   }
+   
 .offer__title {
     max-width: 880px;
     margin: 0 auto 40px;

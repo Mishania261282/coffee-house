@@ -83,7 +83,13 @@
     .enjoy__offer-title span {
         font-family: "Inter-bold-italic";
         color: var(--color-text-accent);
-    }    
+    } 
+    .enjoy__offer-submit:after {
+        opacity: 1;
+    }
+    .enjoy__offer-submit  span {
+        transform: translateX(-13px);
+    }   
 }
 @media screen and (max-width: 720px) {
     .enjoy__offer-title {

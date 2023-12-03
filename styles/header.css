@@ -44,7 +44,9 @@
     font-weight: 600;
     padding-right: 43px;
 }
-
+.coffee-menu {
+    padding-bottom: 2px;
+}
 .coffee-menu__title {
     padding-right: 5px;
     font-size: 1rem;

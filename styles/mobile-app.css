@@ -144,7 +144,7 @@
 }
 @media screen and (max-width: 380px) {   
     .mobile-app__wrapper {
-        padding-bottom: 95px;
+        padding-bottom: 96px;
     } 
     .offer__title {
         font-size: 32px;

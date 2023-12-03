@@ -60,9 +60,6 @@
     transition: all 0.2s;
 }
 
-[data-tab="tab-1"] {
-    margin-left: -3px;
-}
 .tab_passive{
     cursor: pointer;
 }

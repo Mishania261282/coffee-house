@@ -85,7 +85,7 @@
 
 @media screen and (max-width: 1320px) {
     .mobile-app__container {
-        gap: 40px;       
+        gap: 28px;       
     }
 }
 @media screen and (max-width: 1120px) {

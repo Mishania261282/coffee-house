@@ -41,9 +41,6 @@
     padding: 24px 20px 20px;
     color: var(--color-text-light);
 }
-.icon:hover .icon__link{
-    color: var(--color-container);
-}
 
 .contacts__info {
    padding: 33px 0px;

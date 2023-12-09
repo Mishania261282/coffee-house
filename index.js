@@ -17,3 +17,36 @@
     });
   }
 })();
+/**Слайдер */
+
+slideContainer = document.querySelector(".slider__container");
+let width = slideContainer.offsetWidth;
+const slider = document.querySelector(".slider__line");
+const slides = slideContainer.children;
+const slidesArray = [...slides];
+
+const next = document.querySelector(".slider__button_next");
+const prev = document.querySelector(".slider__button_prev");
+
+slideContainer.innerHTML = "";
+
+let step = 0;
+let offset = 0;
+
+function drawInit() {
+  let slide = slidesArray[step];
+  slide.style.left = offset * width - width + "px";
+  slideContainer.appendChild(slide);
+  step + 1 === slidesArray.length ? (step = 0) : step++;
+  offset = 1;
+  slide = slidesArray[step];
+  slide.style.left = offset * width - width + "px";
+  slideContainer.appendChild(slide);
+  step + 1 === slidesArray.length ? (step = 0) : step++;
+  offset = 2;
+  slide = slidesArray[step];
+  slide.style.left = offset * width - width + "px";
+  slideContainer.appendChild(slide);
+  step + 1 === slidesArray.length ? (step = 0) : step++;
+}
+drawInit();

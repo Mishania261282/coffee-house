@@ -163,3 +163,37 @@ function prevButtonPress() {
   }
 
   prev.onclick = prevButtonPress;
+
+  // функция автопроигрывания
+function autoplay() {    
+    if (document.querySelector(".slider__dot_active")) {
+      let dot = document.querySelector(".slider__dot_active");
+      dot.classList.remove("slider__dot_active");
+    }
+  
+    let slides = slideContainer.children;
+    slides[0].remove();
+    slides = slideContainer.children;
+    let offset = 0;
+    for (let index = 0; index < slides.length; index++) {
+      slides[index].style.left = offset * width - width + "px";
+      offset++;
+    }
+    setTimeout(() => {
+      slides[0].remove();
+      let type = parseInt(
+        slides[0].dataset.key
+      ); /**у меня не получалось потому что тип данных дата-атрибута был Строка-я его сделал number */
+  
+      for (const dot of dotsArray) {
+        let value = parseInt(dot.dataset.dot);
+  
+        if (value === type) {
+          dot.classList.add("slider__dot_active");
+        }
+      }
+      drawNext(type);
+    }, 1000);    
+  }
+  
+  let stop = setInterval(autoplay, 5000);

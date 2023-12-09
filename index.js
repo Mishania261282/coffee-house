@@ -50,3 +50,61 @@ function drawInit() {
   step + 1 === slidesArray.length ? (step = 0) : step++;
 }
 drawInit();
+
+//анимация для пагинации
+const dotsContainer = document.querySelector(".slider__dots");
+const dots = dotsContainer.children;
+const dotsArray = [...dots];
+console.log(dotsArray);
+
+function nextButtonPress() {
+  if (document.querySelector(".slider__dot_active")) {
+    let dot = document.querySelector(".slider__dot_active");
+    dot.classList.remove("slider__dot_active");
+  }
+
+  let slides2 = slideContainer.children;
+  slides2[0].remove();
+  slides2 = slideContainer.children;
+  let offset2 = 0;
+  for (let index = 0; index < slides2.length; index++) {
+    slides2[index].style.left = offset2 * width - width + "px";
+    offset2++;
+  }
+  setTimeout(() => {
+    slides2[0].remove();
+    let type = parseInt(
+      slides2[0].dataset.key //считываю значение дата-атрибута data-key = "значение"
+    ); /**у меня не получалось потому что тип данных дата-атрибута был Строка-я его сделал number */
+
+    for (const dot of dotsArray) {
+      let value = parseInt(dot.dataset.dot);
+      if (value === type) {
+        dot.classList.add("slider__dot_active");
+      }
+    }
+    drawNext(type);
+  }, 1000);
+}
+
+function drawNext(step) {
+  if (step + 1 >= slidesArray.length) {
+    step = 0;
+  } else {
+    step++;
+  }
+  offset = 1;
+
+  let slide = slidesArray[step];
+
+  slide.style.left = offset * width + "px";
+  slideContainer.append(slide);
+  step + 1 >= slidesArray.length ? (step = 0) : step++;
+
+  offset = -1;
+
+  slide = slidesArray[step];
+  slide.style.left = offset * width + "px";
+  slideContainer.prepend(slide);
+}
+next.onclick = nextButtonPress;

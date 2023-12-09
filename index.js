@@ -56,6 +56,21 @@ const dotsContainer = document.querySelector(".slider__dots");
 const dots = dotsContainer.children;
 const dotsArray = [...dots];
 console.log(dotsArray);
+let images = document.querySelectorAll(".slide__img");
+
+images.forEach((image) => {
+  image.onmouseenter = handlerOver;
+  image.onmouseleave = handlerMove;
+});
+
+function handlerOver(event) {  
+  clearInterval(stop);
+  console.log("Stop Slide");
+}
+function handlerMove(event) {  
+  console.log("Start Slide");
+  stop = setInterval(autoplay, 5000);  
+}
 
 function nextButtonPress() {
   if (document.querySelector(".slider__dot_active")) {

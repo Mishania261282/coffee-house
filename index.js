@@ -62,7 +62,7 @@ function nextButtonPress() {
     let dot = document.querySelector(".slider__dot_active");
     dot.classList.remove("slider__dot_active");
   }
-
+  next.onclick = null;
   let slides2 = slideContainer.children;
   slides2[0].remove();
   slides2 = slideContainer.children;
@@ -84,6 +84,7 @@ function nextButtonPress() {
       }
     }
     drawNext(type);
+    next.onclick = nextButtonPress; 
   }, 1000);
 }
 

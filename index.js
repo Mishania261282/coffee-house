@@ -109,3 +109,57 @@ function drawNext(step) {
   slideContainer.prepend(slide);
 }
 next.onclick = nextButtonPress;
+
+function prevButtonPress() {  
+    if (document.querySelector(".slider__dot_active")) {
+      let dot = document.querySelector(".slider__dot_active");
+      dot.classList.remove("slider__dot_active");
+    }
+  
+    prev.onclick = null;
+  
+    let slides2 = slideContainer.children;
+    slides2[slides2.length - 1].remove();
+    slides2 = slideContainer.children;
+    let offset2 = 0;
+    for (let index = 0; index < slides2.length; index++) {
+      slides2[index].style.left = offset2 * width + "px";
+      offset2++;
+    }
+    setTimeout(() => {
+      slides2[slides2.length - 1].remove();
+      let type = parseInt(
+        slides2[0].dataset.key
+      ); /**у меня не получалось потому что тип данных дата-атрибута был Строка-я его сделал number */
+      for (const dot of dotsArray) {
+        let value = parseInt(dot.dataset.dot);
+        if (value === type) {
+          dot.classList.add("slider__dot_active");
+        }
+      }
+      drawPrev(type);  
+      prev.onclick = prevButtonPress;    
+    }, 1000);    
+  }
+  
+  function drawPrev(step) {
+    if (step + 1 >= slidesArray.length) {
+      step = 0;
+    } else {
+      step++;
+    }
+    offset = 1;
+  
+    let slide = slidesArray[step];
+    let width = slideContainer.offsetWidth;
+    slide.style.left = offset * width + "px";
+    slideContainer.append(slide);
+    step + 1 >= slidesArray.length ? (step = 0) : step++;
+  
+    offset = -1;
+    slide = slidesArray[step];
+    slide.style.left = offset * width + "px";
+    slideContainer.prepend(slide);
+  }
+
+  prev.onclick = prevButtonPress;

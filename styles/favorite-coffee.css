@@ -67,20 +67,15 @@
     align-items: center;
     transition: left 1s;
 }
-/*.slide.active удалить потом*/
-.slide.active {
-    z-index: 5;
-}
-.slide.passive {
-    z-index: -5;
-}
 
 .slide__wrapper {
-    max-width: 480px;
+    max-width: 270px;
+    overflow: hidden;
 }
 
 .slide__img {
     height: 480px;
+    object-position: -100px;
     margin-bottom: 18px;
 }
 .slide__description{
@@ -124,19 +119,27 @@
     top: 0;
     left: 0;
     height: 100%;
-    width: 100%;/*потом убрать на 0*/
+    width: 0;
     background-color: var(--color-border-dark);
     transition: all 2s linear;
     animation: progressBar 3s forwards;
 }
 
+/*анимация пагинации*/
+
+@keyframes progressBar {
+    0% {
+        width: 0;
+    }
+
+    100% {
+        width: 100%;
+    }
+}
+
 @media screen and (max-width: 768px) {
     .favorite-coffee__wrapper {
         padding: 0 35px 100px;
-    }
-
-    .slide__wrapper {
-        max-width: 480px;
     }
 }
 
@@ -182,7 +185,7 @@
     }
 
     .slide__wrapper {
-        max-width: 348px;
+        max-width: 150px;
     }
 }
 
@@ -197,6 +200,10 @@
         border: none;
         background: var(--color-container) url(../assets/icons/arrow-right2.svg) no-repeat center;
         cursor: pointer;
+    }
+    /*при наведении на слайд-прогрессбар застывает,при отведении продолжает движение*/
+    .slider:has(.slide__img:hover)+.slider__dots .slider__dot_active:before {
+        animation-play-state: paused;
     }
 }
 

@@ -333,6 +333,62 @@ const loadInit = (data, item) => {
           document.body.classList.remove("active");
         }
       });
+      //получил массив табов tabs для size
+      const tabsSizeContainer = document.querySelector(".desktop__tabs.size");
+      console.log(tabsSizeContainer);
+      const tabsSizeChild = tabsSizeContainer.children;
+      const tabsSize = [...tabsSizeChild];
+      console.log(tabsSize);
+      // получаю значение total-(сумма заказа) из модульного окна и делаю его постоянным,чтобы оно не менялось
+      const priceChild = document.querySelector(".modal-desktop__total .price");
+      let price = priceChild.innerText;
+      let priceN = Number(price).toFixed(2);
+      const priceM = (Number(priceN) + 0.5).toFixed(2);
+      const priceL = (Number(priceM) + 0.5).toFixed(2);
+      // на каждый таб навешивается обработчик событий
+      tabsSize.forEach(
+        (tab) =>
+          (tab.onclick = function (event) {
+            const tabTarget = parseInt(this.getAttribute("data-tab"));
+            console.log("tabTarget", tabTarget);
+            document
+              .querySelector(".tab__icon")
+              .classList.remove("tab__icon_active");
+            tabsSize.forEach((tab) => tab.classList.remove("tab_active"));
+            this.classList.add("tab_active");
+
+            switch (tabTarget) {
+              case 1:
+                if (true) {
+                  priceChild.innerText = `${priceN}`;
+                  tabsAdd.forEach((tab) => tab.classList.remove("tab_active"));
+                } else {
+                }
+                break;
+              case 2:
+                if (true) {
+                  priceChild.innerHTML = `${priceM}`;
+                  console.log("priceM", priceM);
+                  tabsAdd.forEach((tab) => tab.classList.remove("tab_active"));
+                } else {
+                }
+                break;
+              case 3:
+                if (true) {
+                  priceChild.innerText = `${priceL}`;
+                  console.log("priceN", priceN);
+                  console.log("priceM", priceM);
+                  console.log("priceL", priceL);
+                  console.log(priceChild);
+                  tabsAdd.forEach((tab) => tab.classList.remove("tab_active"));
+                } else {
+                }
+                break;
+              default:
+                break;
+            }
+          })
+      );
     };
   });
 };

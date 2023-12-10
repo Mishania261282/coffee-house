@@ -20,28 +20,30 @@
 /**Слайдер */
 
 const slider = document.querySelector(".slider");
-slideContainer = document.querySelector(".slider__container");
+const slideContainer = document.querySelector(".slider__container");
 const slide = document.querySelector(".slide");
 let width = slideContainer.offsetWidth;
 
 let start;
 let change;
 
-slideContainer.ontouchstart = touchStart;
-slideContainer.ontouchmove = touchChange;
+slideContainer.addEventListener("touchstart", touchStart);
+slideContainer.addEventListener("touchmove", touchChange);
+// slideContainer.ontouchstart = touchStart;
+// slideContainer.ontouchmove = touchChange;
 
 function touchStart(event) {
   start = event.touches[0].clientX;  
 }
 function touchChange(event) {
   let touch = event.touches[0].clientX;
-  change = start - touch;  
+  change = start - touch;
 }
-
-slideContainer.ontouchend = slideMove;
+slideContainer.addEventListener("touchend", slideMove);
+// slideContainer.ontouchend = slideMove;
 
 function slideMove() {
-  clearInterval(stop)
+  clearInterval(stop);
   if (change > 0) {
     nextButtonPress();
   } else {
@@ -107,7 +109,7 @@ function nextButtonPress() {
   // остановил автоплэй и заблокировал кнопку
   clearInterval(stop);
   next.onclick = null;
-  slideContainer.ontouchend = null;
+  slideContainer.removeEventListener("touchend", slideMove);
 
   // *****
   let slides2 = slideContainer.children;
@@ -133,7 +135,7 @@ function nextButtonPress() {
     drawNext(type);
     // разблокировал кнопку и запустил автоплэй
     next.onclick = nextButtonPress;
-    slideContainer.ontouchend = slideMove;
+    slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
   stop = setInterval(autoplay, 5000);
 }
@@ -169,7 +171,7 @@ function prevButtonPress() {
   // остановил автоплэй и заблокировал кнопку
   clearInterval(stop);
   prev.onclick = null;
-  slideContainer.ontouchend = null;
+  slideContainer.removeEventListener("touchend", slideMove);
   // *****
 
   let slides2 = slideContainer.children;
@@ -194,7 +196,7 @@ function prevButtonPress() {
     drawPrev(type);
     // разблокировал кнопку и запустил автоплэй
     prev.onclick = prevButtonPress;
-    slideContainer.ontouchend = slideMove;
+    slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
   stop = setInterval(autoplay, 5000);
 }

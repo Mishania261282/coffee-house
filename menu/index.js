@@ -318,6 +318,21 @@ const loadInit = (data, item) => {
       const modalWrapper = document.querySelector(".modal-desktop__wrapper");
       modalWrapper.innerHTML = modal;
       modalWrapper.classList.add("active");
+      // получаю кнопку для закрытия модального окна
+      const modalClose = document.querySelector(".button-desktop");
+      modalClose.addEventListener("click", function () {
+        modalWrapper.classList.remove("active");
+        document.body.classList.remove("active");
+      });
+      // закрытие модального окна при клике вне его
+      modalWrapper.addEventListener("click", function (event) {
+        if (event.target === modalWrapper) {
+          // modalWrapper.style.visibility = "hidden";
+          // modalWrapper.style.opacity = 0;
+          modalWrapper.classList.remove("active");
+          document.body.classList.remove("active");
+        }
+      });
     };
   });
 };

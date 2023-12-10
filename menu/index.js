@@ -57,75 +57,131 @@ async function apiRequest(tab) {
       };
     } else {
       loadInit(data.slice(0, 8), 1);
-      //получил массив табов tabs
-      const tabsContainer = document.querySelector(".offer__tabs");
-      console.log(tabsContainer);
-      const tabsContainerChild = tabsContainer.children;
-      const tabs = [...tabsContainerChild];
-      console.log(tabs);
-      // на каждый таб навешивается обработчик событий
-      tabs.forEach(
-        (tab) =>
-          (tab.onclick = function (event) {
-            const tabTarget = parseInt(this.getAttribute("data-tab"));
-            console.log("tabTarget", tabTarget);
-            document
-              .querySelector(".tab__icon")
-              .classList.remove("tab__icon_active");
-            tabs.forEach((tab) => tab.classList.remove("tab_active"));
-            this.classList.add("tab_active");
-            console.log(tabTarget);
+    }
+     // функция меняет количество слайдов на экране в зависимости от расширения экрана
 
-            switch (tabTarget) {
-              case 1:
-                if (document.documentElement.clientWidth <= 768) {
-                  output = data.slice(0, 4);
-                  loadInit(output, 1);
-                  spinner.style.display = "flex";
-                  spinner.onclick = function () {
-                    output = data.slice(0, 8);
-                    loadInit(output, 1);
-                    spinner.style.display = "none";
-                  };
-                } else {
+     window.addEventListener("resize", function () {
+      func();
+      function func() {
+        const tabActive = document.querySelector(".tab_active");
+        const tabTarget = parseInt(tabActive.dataset.tab);
+        switch (tabTarget) {
+          case 1:
+            if (document.documentElement.clientWidth <= 768) {
+              output = data.slice(0, 4);
+              loadInit(output, 1);
+              spinner.style.display = "flex";
+              spinner.onclick = function () {
+                output = data.slice(0, 8);
+                loadInit(output, 1);
+                spinner.style.display = "none";
+              };
+            } else {
+              output = data.slice(0, 8);
+              loadInit(output, 1);
+              spinner.style.display = "none";
+            }
+            break;
+          case 2:
+            if (document.documentElement.clientWidth <= 768) {
+              output = data.slice(8, 12);
+              loadInit(output, 9);
+              spinner.style.display = "none";
+            } else {
+              output = data.slice(8, 12);
+              loadInit(output, 9);
+              spinner.style.display = "none";
+            }
+            break;
+          case 3:
+            if (document.documentElement.clientWidth <= 768) {
+              output = data.slice(12, 16);
+              loadInit(output, 13);
+              spinner.style.display = "flex";
+              spinner.onclick = function () {
+                output = data.slice(12, 20);
+                loadInit(output, 13);
+                spinner.style.display = "none";
+              };
+            } else {
+              output = data.slice(12, 20);
+              loadInit(output, 13);
+              spinner.style.display = "none";
+            }
+            break;
+          default:
+            break;
+        }
+      }
+    });
+    //получил массив табов tabs
+    const tabsContainer = document.querySelector(".offer__tabs");
+    console.log(tabsContainer);
+    const tabsContainerChild = tabsContainer.children;
+    const tabs = [...tabsContainerChild];
+    console.log(tabs);
+    // на каждый таб навешивается обработчик событий
+    tabs.forEach(
+      (tab) =>
+        (tab.onclick = function (event) {
+          const tabTarget = parseInt(this.getAttribute("data-tab"));
+          console.log("tabTarget", tabTarget);
+          document
+            .querySelector(".tab__icon")
+            .classList.remove("tab__icon_active");
+          tabs.forEach((tab) => tab.classList.remove("tab_active"));
+          this.classList.add("tab_active");
+          console.log(tabTarget);
+
+          switch (tabTarget) {
+            case 1:
+              if (document.documentElement.clientWidth <= 768) {
+                output = data.slice(0, 4);
+                loadInit(output, 1);
+                spinner.style.display = "flex";
+                spinner.onclick = function () {
                   output = data.slice(0, 8);
                   loadInit(output, 1);
                   spinner.style.display = "none";
-                }
-                break;
-              case 2:
-                if (document.documentElement.clientWidth <= 768) {
-                  output = data.slice(8, 12);
-                  loadInit(output, 9);
-                  spinner.style.display = "none";
-                } else {
-                  output = data.slice(8, 12);
-                  loadInit(output, 9);
-                  spinner.style.display = "none";
-                }
-                break;
-              case 3:
-                if (document.documentElement.clientWidth <= 768) {
-                  output = data.slice(12, 16);
-                  loadInit(output, 13);
-                  spinner.style.display = "flex";
-                  spinner.onclick = function () {
-                    output = data.slice(12, 20);
-                    loadInit(output, 13);
-                    spinner.style.display = "none";
-                  };
-                } else {
+                };
+              } else {
+                output = data.slice(0, 8);
+                loadInit(output, 1);
+                spinner.style.display = "none";
+              }
+              break;
+            case 2:
+              if (document.documentElement.clientWidth <= 768) {
+                output = data.slice(8, 12);
+                loadInit(output, 9);
+                spinner.style.display = "none";
+              } else {
+                output = data.slice(8, 12);
+                loadInit(output, 9);
+                spinner.style.display = "none";
+              }
+              break;
+            case 3:
+              if (document.documentElement.clientWidth <= 768) {
+                output = data.slice(12, 16);
+                loadInit(output, 13);
+                spinner.style.display = "flex";
+                spinner.onclick = function () {
                   output = data.slice(12, 20);
                   loadInit(output, 13);
                   spinner.style.display = "none";
-                }
-                break;
-              default:
-                break;
-            }
-          })
-      );
-    }
+                };
+              } else {
+                output = data.slice(12, 20);
+                loadInit(output, 13);
+                spinner.style.display = "none";
+              }
+              break;
+            default:
+              break;
+          }
+        })
+    );
   } catch (error) {
     console.log(error);
     alert(error);

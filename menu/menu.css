@@ -96,7 +96,7 @@
     display: grid;
     grid-template-columns: repeat(4, 310px);
     gap: 40px;
-    display: none;
+    /* display: none; */
 }
 
 .grid__container.active {

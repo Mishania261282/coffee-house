@@ -58,9 +58,9 @@ async function apiRequest(tab) {
     } else {
       loadInit(data.slice(0, 8), 1);
     }
-     // функция меняет количество слайдов на экране в зависимости от расширения экрана
+    // функция меняет количество слайдов на экране в зависимости от расширения экрана
 
-     window.addEventListener("resize", function () {
+    window.addEventListener("resize", function () {
       func();
       function func() {
         const tabActive = document.querySelector(".tab_active");
@@ -215,6 +215,111 @@ const loadInit = (data, item) => {
   </div>`;
   });
   gridContainer.innerHTML = product;
+  // создаём модальные окна
+  let gridContainerChild = gridContainer.children;
+  let products = [...gridContainerChild];
+
+  products.forEach((product, item) => {
+    let img = product.children[0].children[0].innerHTML;
+    let modal = "";
+    product.onclick = function () {
+      modal = `<div class="modal-desktop">        
+                <div class="modal-desktop__left">
+                <div class="modal-desktop__img">
+                  ${img}
+                </div>    
+                </div>
+                <div class="modal-desktop__right">
+                    <h2 class="modal-desktop__title">${data[item].name}</h2>
+                    <p class="modal-desktop__description">${data[item].description}</p>
+                    <p class="modal-desktop__size">Size</p>                
+                    <ul class="desktop__tabs size">
+                        <li data-tab="1" class="tab tab_active">
+                            <div class="tab__icon">
+                             S                               
+                            </div>
+                            <h4 class="tab__text">
+                                200 ml
+                            </h4>
+                        </li>
+                        <li data-tab="2" class="tab">
+                            <div class="tab__icon">                            
+                            M 
+                            </div>
+                            <h4 class="tab__text">
+                                300 ml
+                            </h4>
+                        </li>
+                        <li data-tab="3" class="tab">
+                            <div class="tab__icon">                               
+                             L   
+                            </div>
+                            <h4 class="tab__text">
+                                400 ml
+                            </h4>
+                        </li>
+                    </ul>
+                    <p class="modal-desktop__add">Additives</p> 
+                    <ul class="desktop__tabs additives">
+                        <li data-tab="1" class="tab">
+                            <div class="tab__icon">
+                               1                             
+                            </div>
+                            <h4 class="tab__text">
+                                Sugar
+                            </h4>
+                        </li>
+                        <li data-tab="2" class="tab">
+                            <div class="tab__icon">                            
+                             2 
+                            </div>
+                            <h4 class="tab__text">
+                                Cinnamon
+                            </h4>
+                        </li>
+                        <li data-tab="3" class="tab">
+                            <div class="tab__icon">                               
+                             3 
+                            </div>
+                            <h4 class="tab__text">
+                                Syrup
+                            </h4>
+                        </li>
+                    </ul>
+                    <p class="modal-desktop__total">
+                        <span class="total">Total:</span>
+                        <span class="price">${data[item].price}</span>
+                    </p>
+                    <p class="modal-desktop__prompt">
+                        <span><svg width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <g clip-path="url(#clip0_268_9737)">
+                        <path d="M8 7.66663V11" stroke="#403F3D" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8 5.00667L8.00667 4.99926" stroke="#403F3D" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M8.00016 14.6667C11.6821 14.6667 14.6668 11.6819 14.6668 8.00004C14.6668 4.31814 11.6821 1.33337 8.00016 1.33337C4.31826 1.33337 1.3335 4.31814 1.3335 8.00004C1.3335 11.6819 4.31826 14.6667 8.00016 14.6667Z" stroke="#403F3D" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                        <defs>
+                        <clipPath id="clip0_268_9737">
+                        <rect width="16" height="16" fill="white"/>
+                        </clipPath>
+                        </defs>
+                        </svg>
+                        </span>
+                        <span>                        
+                        The cost is not final. Download our mobile app to see the final price and place your order. Earn loyalty points and enjoy your favorite coffee with up to 20% discount.
+                        </span>
+                    </p>
+                    <button class="button-desktop">
+                      Close
+                    </button>
+                </div>        
+        </div>`;
+      // для того чтобы окно застыло добавляю body свойство overflow:hidden
+      document.body.classList.add("active");
+      const modalWrapper = document.querySelector(".modal-desktop__wrapper");
+      modalWrapper.innerHTML = modal;
+      modalWrapper.classList.add("active");
+    };
+  });
 };
 
 apiRequest();

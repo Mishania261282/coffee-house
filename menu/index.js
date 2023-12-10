@@ -222,7 +222,22 @@ const loadInit = (data, item) => {
   products.forEach((product, item) => {
     let img = product.children[0].children[0].innerHTML;
     let modal = "";
-    product.onclick = function () {
+
+    if(data[item].category==="coffee"){
+      product.addEventListener("click",function () {
+        modalLaunch('200 ml','300 ml','400 ml','Sugar','Cinnamon','Syrup');
+      })      
+    }else if(data[item].category==="tea"){
+      product.addEventListener("click",function () {
+        product.onclick = modalLaunch('200 ml','300 ml','400 ml','Sugar','Lemon','Syrup')
+      })      
+    }else{
+      product.addEventListener("click",function () {
+        product.onclick = modalLaunch('50 g','100 g','200 g','Berries','Nuts','Jam')
+      })      
+    }
+    function modalLaunch(size1, size2, size3, add1, add2, add3) {
+      
       modal = `<div class="modal-desktop">        
                 <div class="modal-desktop__left">
                 <div class="modal-desktop__img">
@@ -239,7 +254,7 @@ const loadInit = (data, item) => {
                              S                               
                             </div>
                             <h4 class="tab__text">
-                                200 ml
+                            ${size1}
                             </h4>
                         </li>
                         <li data-tab="2" class="tab">
@@ -247,7 +262,7 @@ const loadInit = (data, item) => {
                             M 
                             </div>
                             <h4 class="tab__text">
-                                300 ml
+                            ${size2}
                             </h4>
                         </li>
                         <li data-tab="3" class="tab">
@@ -255,7 +270,7 @@ const loadInit = (data, item) => {
                              L   
                             </div>
                             <h4 class="tab__text">
-                                400 ml
+                            ${size3}
                             </h4>
                         </li>
                     </ul>
@@ -266,7 +281,7 @@ const loadInit = (data, item) => {
                                1                             
                             </div>
                             <h4 class="tab__text">
-                                Sugar
+                            ${add1}
                             </h4>
                         </li>
                         <li data-tab="2" class="tab">
@@ -274,7 +289,7 @@ const loadInit = (data, item) => {
                              2 
                             </div>
                             <h4 class="tab__text">
-                                Cinnamon
+                            ${add2}
                             </h4>
                         </li>
                         <li data-tab="3" class="tab">
@@ -282,7 +297,7 @@ const loadInit = (data, item) => {
                              3 
                             </div>
                             <h4 class="tab__text">
-                                Syrup
+                            ${add3}
                             </h4>
                         </li>
                     </ul>

@@ -1,13 +1,29 @@
 .enjoy__wrapper {
     padding-bottom: 100px;
 }
+
+video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
 .enjoy__container{
+    /* добавил высоту и позицию */
+    height: 644px;
+    position: relative;
     padding: 100px 100px;
     border-radius: 40px;
-    background: url(../assets/images/header-container.png) no-repeat;    
+    /* background: url(../assets/images/header-container.png) no-repeat; */
+    overflow: hidden;
 }
 
 .enjoy__offer {
+    /* добавил позицию */
+    position: absolute;
     display: flex;
     max-width: 530px;
     flex-direction: column;

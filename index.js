@@ -31,13 +31,11 @@ slideContainer.ontouchstart = touchStart;
 slideContainer.ontouchmove = touchChange;
 
 function touchStart(event) {
-  start = event.touches[0].clientX;
-  console.log("точка косания", start);
+  start = event.touches[0].clientX;  
 }
 function touchChange(event) {
   let touch = event.touches[0].clientX;
-  change = start - touch;
-  console.log("разница", change);
+  change = start - touch;  
 }
 
 slideContainer.ontouchend = slideMove;
@@ -109,7 +107,7 @@ function nextButtonPress() {
   // остановил автоплэй и заблокировал кнопку
   clearInterval(stop);
   next.onclick = null;
-  slideContainer.ondragend = null;
+  slideContainer.ontouchend = null;
 
   // *****
   let slides2 = slideContainer.children;
@@ -135,7 +133,7 @@ function nextButtonPress() {
     drawNext(type);
     // разблокировал кнопку и запустил автоплэй
     next.onclick = nextButtonPress;
-    slideContainer.ondragend = slideMove;
+    slideContainer.ontouchend = slideMove;
   }, 1000);
   stop = setInterval(autoplay, 5000);
 }
@@ -171,7 +169,7 @@ function prevButtonPress() {
   // остановил автоплэй и заблокировал кнопку
   clearInterval(stop);
   prev.onclick = null;
-  slideContainer.ondragend = null;
+  slideContainer.ontouchend = null;
   // *****
 
   let slides2 = slideContainer.children;
@@ -196,7 +194,7 @@ function prevButtonPress() {
     drawPrev(type);
     // разблокировал кнопку и запустил автоплэй
     prev.onclick = prevButtonPress;
-    slideContainer.ondragend = slideMove;
+    slideContainer.ontouchend = slideMove;
   }, 1000);
   stop = setInterval(autoplay, 5000);
 }

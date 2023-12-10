@@ -167,6 +167,7 @@
     align-items: center;
     border-radius: 100px;
     border: 1px solid var(--border-dark, #665F55);
+    cursor: pointer;
     display: none;
 }
 

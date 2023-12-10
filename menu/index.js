@@ -404,8 +404,67 @@ const loadInit = (data, item) => {
             }
           })
       );
+      //получил массив табов tabs для additive
+      const tabsAddContainer = document.querySelector(
+        ".desktop__tabs.additives"
+      );
+      const tabsAddChild = tabsAddContainer.children;
+      const tabsAdd = [...tabsAddChild];
+      // на каждый таб навешивается обработчик событий
+      tabsAdd.forEach(
+        (tab) =>
+          (tab.onclick = function (event) {
+            const tabTarget = parseInt(this.getAttribute("data-tab"));
+            console.log("tabTarget", tabTarget);
+            this.classList.toggle("tab_active");
+
+            // получаю значение total-(сумма заказа) из модульного окна на данный момент
+            const priceAmount = document.querySelector(
+              ".modal-desktop__total .price"
+            );
+            let price = priceAmount.innerText;
+            console.log(price);
+            let addN = Number(price).toFixed(2);
+            let priceAdd = (Number(addN) + 0.5).toFixed(2);
+            let priceReduce = (Number(addN) - 0.5).toFixed(2);
+            switch (tabTarget) {
+              case 1:
+                if (true) {
+                  if(this.classList.contains("tab_active")){
+                    priceAmount.innerText = `${priceAdd}`;                    
+                  }else{
+                    priceAmount.innerText = `${priceReduce}`;
+                  }
+                } else {
+                }
+                break;
+              case 2:
+                if (true) {
+                  if(this.classList.contains("tab_active")){
+                    priceAmount.innerText = `${priceAdd}`;                    
+                  }else{
+                    priceAmount.innerText = `${priceReduce}`;
+                  }
+                } else {
+                }
+                break;
+              case 3:
+                if (true) {
+                  if(this.classList.contains("tab_active")){
+                    priceAmount.innerText = `${priceAdd}`;                    
+                  }else{
+                    priceAmount.innerText = `${priceReduce}`;
+                  }
+                } else {
+                }
+                break;
+              default:
+                break;
+            }
+          })
+      );
     };
-  });
+  });  
 };
 
 apiRequest();

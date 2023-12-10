@@ -11,7 +11,7 @@ video {
     object-fit: cover;
 }
 
-.enjoy__container{
+.enjoy__container {
     /* добавил высоту и позицию */
     height: 644px;
     position: relative;
@@ -33,7 +33,7 @@ video {
 .enjoy__offer-title {
     font-size: 4.5rem;
     line-height: 4.725rem;
-    font-family: "Inter-bold";    
+    font-family: "Inter-bold";
     padding-bottom: 42px;
     color: var(--color-text-light);
 }
@@ -43,11 +43,11 @@ video {
     color: var(--color-text-accent);
 }
 
-.enjoy__offer-text {    
+.enjoy__offer-text {
     font-size: 1rem;
     font-style: normal;
     font-weight: 400;
-    line-height: 150%;    
+    line-height: 150%;
     padding-bottom: 40px;
     color: var(--color-text-light);
 }
@@ -55,7 +55,7 @@ video {
 .enjoy__offer button {
     font-family: "Inter-bold";
     font-size: 1rem;
-    line-height: 1.5rem;    
+    line-height: 1.5rem;
 }
 
 .enjoy__offer-submit {
@@ -68,7 +68,8 @@ video {
     cursor: pointer;
     transition: background-image 2s;
 }
-.enjoy__offer-submit a{
+
+.enjoy__offer-submit a {
     padding: 20px 40px;
 }
 
@@ -90,59 +91,73 @@ video {
     transition: all 0.2s;
 }
 
-@media screen and (max-width: 768px){
+@media screen and (max-width: 768px) {
     .enjoy__offer-submit:after {
         opacity: 1;
     }
-    .enjoy__offer-submit  span {
+
+    .enjoy__offer-submit span {
         transform: translateX(-13px);
     }
 }
 
-@media screen and (max-width: 796px){
-    .enjoy__container{
-        padding: 100px 60px; 
+@media screen and (max-width: 796px) {
+    .enjoy__container {
+        padding: 100px 60px;
         background: url(../assets/images/hero.png) no-repeat center/cover;
-        
+
     }
+
     .enjoy__offer-title span {
         font-family: "Inter-bold-italic";
         color: var(--color-text-accent);
-    } 
-}
-@media screen and (max-width: 720px) {
-    .enjoy__offer-title {
-        font-size: 4rem;
-        line-height: 4.2rem;        
-    }
-}
-@media screen and (max-width: 660px) {
-    .enjoy__offer-title {
-        font-size: 3.2rem;
-        line-height: 3.84rem;        
-    }
-}
-@media screen and (max-width: 570px) {
-    .enjoy__offer-title {
-        font-size: 2.8rem;
-        line-height: 3.0rem;        
-    }
-    .enjoy__container{
-        padding: 60px 16px;                
     }
 }
 
-@media screen and (max-width: 380px){
+@media screen and (max-width: 720px) {
+    .enjoy__offer-title {
+        font-size: 4rem;
+        line-height: 4.2rem;
+    }
+}
+
+@media screen and (max-width: 660px) {
+    .enjoy__offer-title {
+        font-size: 3.2rem;
+        line-height: 3.84rem;
+    }
+}
+
+@media screen and (max-width: 570px) {
+    .enjoy__offer-title {
+        font-size: 2.8rem;
+        line-height: 3.0rem;
+    }
+
+    .enjoy__container {
+        padding: 60px 16px;
+    }
+}
+
+@media screen and (max-width: 380px) {
+    .enjoy__container {
+        height: 552px;
+    }
+
     .enjoy__offer-title {
         font-size: 42px;
         line-height: 114%;
-    }     
+    }
+    .enjoy__offer-text {
+        width: 316px;
+    }
 }
 
 @media (hover: hover) {
     .enjoy__offer-submit:hover:after {
         opacity: 1;
     }
+
     .enjoy__offer-submit:hover span {
         transform: translateX(-13px);
     }
@@ -152,6 +167,7 @@ video {
     .enjoy__offer-submit:hover:after {
         opacity: 1;
     }
+
     .enjoy__offer-submit:hover span {
         transform: translateX(-13px);
     }

@@ -33,6 +33,7 @@ slideContainer.addEventListener("touchmove", touchChange);
 // slideContainer.ontouchmove = touchChange;
 
 function touchStart(event) {
+  clearInterval(stop);
   start = event.touches[0].clientX;
 }
 function touchChange(event) {
@@ -42,13 +43,13 @@ function touchChange(event) {
 slideContainer.addEventListener("touchend", slideMove);
 // slideContainer.ontouchend = slideMove;
 
-function slideMove() {
-  clearInterval(stop);
+function slideMove() {  
   if (change > 0) {
     nextButtonPress();
   } else {
     prevButtonPress();
   }
+  stop = setInterval(autoplay, 5000);
 }
 
 const slides = slideContainer.children;

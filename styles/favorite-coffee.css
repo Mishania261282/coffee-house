@@ -164,11 +164,13 @@
             display: none;
         }
     }
+    
 }
 
-@media screen and (max-width: 380px) {
+@media screen and (max-width: 570px) {   
+    
     .slider__container {
-        height: 532px;
+        height: 572px;
     }
     .slide__title{
         margin-left: -100px;
@@ -177,25 +179,41 @@
     .slide__text{
         width: 348px;
     }
-    .favorite-coffee__title {
-        padding-bottom: 40px;
-        font-size: 32px;
-        line-height: 40px;
-        letter-spacing: 0.16px;
-    }
 
     .favorite-coffee__wrapper {
         padding: 0 16px 100px;
     }
 
     .slide img {
-        width: 348px;
-        height: 348px;
+        width: 380px;
+        height: 380px;
     }
 
     .slide__wrapper {
         max-width: 150px;
     }
+    
+}
+
+@media screen and (max-width: 380px) {
+    .slider__container {
+        height: 532px;
+    }
+    
+    .slide__text{
+        width: 320px;
+    }
+    .favorite-coffee__title {
+        padding-bottom: 40px;
+        font-size: 32px;
+        line-height: 40px;
+        letter-spacing: 0.16px;
+    }    
+
+    .slide img {
+        width: 348px;
+        height: 348px;
+    }    
 }
 
 @media (hover: hover) {

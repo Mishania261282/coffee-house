@@ -30,8 +30,7 @@ async function apiRequest(tab) {
     //присваиваем имя нашему запросу fetch()
     let response = fetch(url);
     //получаем результат нашего запроса с сервера API
-    let result = await response;
-    console.log(result);
+    let result = await response;    
     if (!result.ok) {
       throw Error(result.status + " - too many request");
     }
@@ -40,8 +39,7 @@ async function apiRequest(tab) {
     let data = await result.json();
     if (data.total === 0) {
       alert("По вашему запросу ничего не найдено.");
-    }
-    console.log(data);
+    }    
 
     //выводим полученные картинки на экран с помощью функции loadImages()
     let output = data.slice(0, 8);
@@ -115,23 +113,20 @@ async function apiRequest(tab) {
       }
     });
     //получил массив табов tabs
-    const tabsContainer = document.querySelector(".offer__tabs");
-    console.log(tabsContainer);
+    const tabsContainer = document.querySelector(".offer__tabs");    
     const tabsContainerChild = tabsContainer.children;
     const tabs = [...tabsContainerChild];
-    console.log(tabs);
+    
     // на каждый таб навешивается обработчик событий
     tabs.forEach(
       (tab) =>
         (tab.onclick = function (event) {
-          const tabTarget = parseInt(this.getAttribute("data-tab"));
-          console.log("tabTarget", tabTarget);
+          const tabTarget = parseInt(this.getAttribute("data-tab"));          
           document
             .querySelector(".tab__icon")
             .classList.remove("tab__icon_active");
           tabs.forEach((tab) => tab.classList.remove("tab_active"));
-          this.classList.add("tab_active");
-          console.log(tabTarget);
+          this.classList.add("tab_active");          
 
           switch (tabTarget) {
             case 1:
@@ -182,16 +177,14 @@ async function apiRequest(tab) {
           }
         })
     );
-  } catch (error) {
-    console.log(error);
+  } catch (error) {    
     alert(error);
   }
 }
 
 // данная функция рендерит слайды на экран
 const loadInit = (data, item) => {
-  let product = "";
-  console.log(data);
+  let product = "";  
   data.forEach(({ name, description, price }) => {
     product += `<div class="grid__item item active">
       <div class="item__image image">
@@ -362,11 +355,9 @@ const loadInit = (data, item) => {
         }
       });
       //получил массив табов tabs для size
-      const tabsSizeContainer = document.querySelector(".desktop__tabs.size");
-      console.log(tabsSizeContainer);
+      const tabsSizeContainer = document.querySelector(".desktop__tabs.size");      
       const tabsSizeChild = tabsSizeContainer.children;
-      const tabsSize = [...tabsSizeChild];
-      console.log(tabsSize);
+      const tabsSize = [...tabsSizeChild];      
       // получаю значение total-(сумма заказа) из модульного окна и делаю его постоянным,чтобы оно не менялось
       const priceChild = document.querySelector(".modal-desktop__total .price");
       let price = priceChild.innerText;
@@ -377,8 +368,7 @@ const loadInit = (data, item) => {
       tabsSize.forEach(
         (tab) =>
           (tab.onclick = function (event) {
-            const tabTarget = parseInt(this.getAttribute("data-tab"));
-            console.log("tabTarget", tabTarget);
+            const tabTarget = parseInt(this.getAttribute("data-tab"));            
             document
               .querySelector(".tab__icon")
               .classList.remove("tab__icon_active");
@@ -428,16 +418,14 @@ const loadInit = (data, item) => {
       tabsAdd.forEach(
         (tab) =>
           (tab.onclick = function (event) {
-            const tabTarget = parseInt(this.getAttribute("data-tab"));
-            console.log("tabTarget", tabTarget);
+            const tabTarget = parseInt(this.getAttribute("data-tab"));            
             this.classList.toggle("tab_active");
 
             // получаю значение total-(сумма заказа) из модульного окна на данный момент
             const priceAmount = document.querySelector(
               ".modal-desktop__total .price"
             );
-            let price = priceAmount.innerText;
-            console.log(price);
+            let price = priceAmount.innerText;            
             let addN = Number(price).toFixed(2);
             let priceAdd = (Number(addN) + 0.5).toFixed(2);
             let priceReduce = (Number(addN) - 0.5).toFixed(2);

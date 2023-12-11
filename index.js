@@ -93,11 +93,9 @@ images.forEach((image) => {
 });
 
 function handlerOver(event) {
-  clearInterval(stop);
-  console.log("Stop Slide");
+  clearInterval(stop);  
 }
-function handlerMove(event) {
-  console.log("Start Slide");
+function handlerMove(event) {  
   stop = setInterval(autoplay, 5000);
 }
 

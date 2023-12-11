@@ -223,21 +223,34 @@ const loadInit = (data, item) => {
     let img = product.children[0].children[0].innerHTML;
     let modal = "";
 
-    if(data[item].category==="coffee"){
-      product.addEventListener("click",function () {
-        modalLaunch('200 ml','300 ml','400 ml','Sugar','Cinnamon','Syrup');
-      })      
-    }else if(data[item].category==="tea"){
-      product.addEventListener("click",function () {
-        product.onclick = modalLaunch('200 ml','300 ml','400 ml','Sugar','Lemon','Syrup')
-      })      
-    }else{
-      product.addEventListener("click",function () {
-        product.onclick = modalLaunch('50 g','100 g','200 g','Berries','Nuts','Jam')
-      })      
+    if (data[item].category === "coffee") {
+      product.addEventListener("click", function () {
+        modalLaunch("200 ml", "300 ml", "400 ml", "Sugar", "Cinnamon", "Syrup");
+      });
+    } else if (data[item].category === "tea") {
+      product.addEventListener("click", function () {
+        product.onclick = modalLaunch(
+          "200 ml",
+          "300 ml",
+          "400 ml",
+          "Sugar",
+          "Lemon",
+          "Syrup"
+        );
+      });
+    } else {
+      product.addEventListener("click", function () {
+        product.onclick = modalLaunch(
+          "50 g",
+          "100 g",
+          "200 g",
+          "Berries",
+          "Nuts",
+          "Jam"
+        );
+      });
     }
     function modalLaunch(size1, size2, size3, add1, add2, add3) {
-      
       modal = `<div class="modal-desktop">        
                 <div class="modal-desktop__left">
                 <div class="modal-desktop__img">
@@ -375,27 +388,28 @@ const loadInit = (data, item) => {
             switch (tabTarget) {
               case 1:
                 if (true) {
-                  priceChild.innerText = `${priceN}`;
-                  tabsAdd.forEach((tab) => tab.classList.remove("tab_active"));
+                  let add = 0;
+                  tabsAdd.forEach((tab) =>
+                    tab.classList.contains("tab_active") ? (add += 1) : add);
+                  priceChild.innerText = `${(Number(price) + add * 0.5).toFixed(2)}`;
                 } else {
                 }
                 break;
               case 2:
                 if (true) {
-                  priceChild.innerHTML = `${priceM}`;
-                  console.log("priceM", priceM);
-                  tabsAdd.forEach((tab) => tab.classList.remove("tab_active"));
+                  let add = 0;
+                  tabsAdd.forEach((tab) =>
+                    tab.classList.contains("tab_active") ? (add += 1) : add);
+                  priceChild.innerText = `${(Number(priceM) + add * 0.5).toFixed(2)}`;          
                 } else {
                 }
                 break;
               case 3:
                 if (true) {
-                  priceChild.innerText = `${priceL}`;
-                  console.log("priceN", priceN);
-                  console.log("priceM", priceM);
-                  console.log("priceL", priceL);
-                  console.log(priceChild);
-                  tabsAdd.forEach((tab) => tab.classList.remove("tab_active"));
+                  let add = 0;
+                  tabsAdd.forEach((tab) =>
+                    tab.classList.contains("tab_active") ? (add += 1) : add);
+                  priceChild.innerText = `${(Number(priceL) + add * 0.5).toFixed(2)}`;                  
                 } else {
                 }
                 break;
@@ -430,9 +444,9 @@ const loadInit = (data, item) => {
             switch (tabTarget) {
               case 1:
                 if (true) {
-                  if(this.classList.contains("tab_active")){
-                    priceAmount.innerText = `${priceAdd}`;                    
-                  }else{
+                  if (this.classList.contains("tab_active")) {
+                    priceAmount.innerText = `${priceAdd}`;
+                  } else {
                     priceAmount.innerText = `${priceReduce}`;
                   }
                 } else {
@@ -440,9 +454,9 @@ const loadInit = (data, item) => {
                 break;
               case 2:
                 if (true) {
-                  if(this.classList.contains("tab_active")){
-                    priceAmount.innerText = `${priceAdd}`;                    
-                  }else{
+                  if (this.classList.contains("tab_active")) {
+                    priceAmount.innerText = `${priceAdd}`;
+                  } else {
                     priceAmount.innerText = `${priceReduce}`;
                   }
                 } else {
@@ -450,9 +464,9 @@ const loadInit = (data, item) => {
                 break;
               case 3:
                 if (true) {
-                  if(this.classList.contains("tab_active")){
-                    priceAmount.innerText = `${priceAdd}`;                    
-                  }else{
+                  if (this.classList.contains("tab_active")) {
+                    priceAmount.innerText = `${priceAdd}`;
+                  } else {
                     priceAmount.innerText = `${priceReduce}`;
                   }
                 } else {
@@ -463,8 +477,8 @@ const loadInit = (data, item) => {
             }
           })
       );
-    };
-  });  
+    }
+  });
 };
 
 apiRequest();

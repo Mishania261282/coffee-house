@@ -33,7 +33,7 @@ slideContainer.addEventListener("touchmove", touchChange);
 // slideContainer.ontouchmove = touchChange;
 
 function touchStart(event) {
-  start = event.touches[0].clientX;  
+  start = event.touches[0].clientX;
 }
 function touchChange(event) {
   let touch = event.touches[0].clientX;
@@ -91,11 +91,17 @@ images.forEach((image) => {
   image.onmouseenter = handlerOver;
   image.onmouseleave = handlerMove;
 });
+next.onmouseenter = handlerOver;
+next.onmouseleave = handlerMove;
+prev.onmouseenter = handlerOver;
+prev.onmouseleave = handlerMove;
 
 function handlerOver(event) {
-  clearInterval(stop);  
+  console.log(stop)
+  clearInterval(stop);
 }
-function handlerMove(event) {  
+function handlerMove(event) {
+  console.log(stop)
   stop = setInterval(autoplay, 5000);
 }
 
@@ -105,7 +111,7 @@ function nextButtonPress() {
     dot.classList.remove("slider__dot_active");
   }
   // остановил автоплэй и заблокировал кнопку
-  clearInterval(stop);
+  // clearInterval(stop);
   next.onclick = null;
   slideContainer.removeEventListener("touchend", slideMove);
 
@@ -135,7 +141,7 @@ function nextButtonPress() {
     next.onclick = nextButtonPress;
     slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
-  stop = setInterval(autoplay, 5000);
+  // stop = setInterval(autoplay, 5000);
 }
 
 function drawNext(step) {
@@ -167,7 +173,7 @@ function prevButtonPress() {
   }
 
   // остановил автоплэй и заблокировал кнопку
-  clearInterval(stop);
+  // clearInterval(stop);
   prev.onclick = null;
   slideContainer.removeEventListener("touchend", slideMove);
   // *****
@@ -196,7 +202,7 @@ function prevButtonPress() {
     prev.onclick = prevButtonPress;
     slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
-  stop = setInterval(autoplay, 5000);
+  // stop = setInterval(autoplay, 5000);
 }
 
 function drawPrev(step) {

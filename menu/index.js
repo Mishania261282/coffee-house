@@ -27,7 +27,9 @@
     });
   }
   window.addEventListener("resize", function () {
-    burger.classList.toggle("burger_active");
+    burger.classList.remove("burger_active");
+      navigation.classList.remove("active");
+      document.body.classList.remove("active");
   })
 })();
 

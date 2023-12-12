@@ -29,26 +29,35 @@ let change;
 
 slideContainer.addEventListener("touchstart", touchStart);
 slideContainer.addEventListener("touchmove", touchChange);
+slideContainer.addEventListener("touchend", slideMove);
 // slideContainer.ontouchstart = touchStart;
 // slideContainer.ontouchmove = touchChange;
+// slideContainer.ontouchend = slideMove;
 
 function touchStart(event) {
-  clearInterval(stop);
   start = event.touches[0].clientX;
 }
 function touchChange(event) {
   let touch = event.touches[0].clientX;
   change = start - touch;
 }
-slideContainer.addEventListener("touchend", slideMove);
-// slideContainer.ontouchend = slideMove;
-
-function slideMove() {  
+// ввел ключ специально чтобы в nextButton и prevButton блокировать автоплэй
+let isTouch = false;
+function slideMove() {
+  isTouch = true;
+  clearInterval(stop);
+  slideContainer.removeEventListener("touchend", slideMove);
+  // slideContainer.ontouchend = null;
   if (change > 0) {
     nextButtonPress();
   } else {
     prevButtonPress();
   }
+
+  setTimeout(() => {
+    slideContainer.addEventListener("touchend", slideMove);
+    // slideContainer.ontouchend = slideMove;
+  }, 1000);
   stop = setInterval(autoplay, 5000);
 }
 
@@ -98,11 +107,11 @@ images.forEach((image) => {
 // prev.onmouseleave = handlerMove;
 
 function handlerOver(event) {
-  console.log(stop)
+  console.log(stop);
   clearInterval(stop);
 }
 function handlerMove(event) {
-  console.log(stop)
+  console.log(stop);
   stop = setInterval(autoplay, 5000);
 }
 
@@ -114,9 +123,8 @@ function nextButtonPress() {
   // остановил автоплэй и заблокировал кнопку
   clearInterval(stop);
   next.onclick = null;
-  slideContainer.removeEventListener("touchend", slideMove);
-
   // *****
+
   let slides2 = slideContainer.children;
   slides2[0].remove();
   slides2 = slideContainer.children;
@@ -140,12 +148,14 @@ function nextButtonPress() {
     drawNext(type);
     // разблокировал кнопку и запустил автоплэй
     next.onclick = nextButtonPress;
-    slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
-  stop = setInterval(autoplay, 5000);
+  if (isTouch === true) {isTouch=false;
+  } else {
+    stop = setInterval(autoplay, 5000);
+  }
 }
 
-function drawNext(step) {  
+function drawNext(step) {
   if (step + 1 >= slidesArray.length) {
     step = 0;
   } else {
@@ -163,7 +173,7 @@ function drawNext(step) {
 
   slide = slidesArray[step];
   slide.style.left = offset * width + "px";
-  slideContainer.prepend(slide);  
+  slideContainer.prepend(slide);
 }
 next.onclick = nextButtonPress;
 
@@ -176,7 +186,6 @@ function prevButtonPress() {
   // остановил автоплэй и заблокировал кнопку
   clearInterval(stop);
   prev.onclick = null;
-  slideContainer.removeEventListener("touchend", slideMove);
   // *****
 
   let slides2 = slideContainer.children;
@@ -201,9 +210,11 @@ function prevButtonPress() {
     drawPrev(type);
     // разблокировал кнопку и запустил автоплэй
     prev.onclick = prevButtonPress;
-    slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
-  stop = setInterval(autoplay, 5000);
+  if (isTouch === true) {isTouch=false;
+  } else {
+    stop = setInterval(autoplay, 5000);
+  }
 }
 
 function drawPrev(step) {
@@ -233,6 +244,8 @@ function autoplay() {
   clearInterval(stop);
   next.onclick = null;
   prev.onclick = null;
+  // slideContainer.ontouchend = null;
+  slideContainer.removeEventListener("touchend", slideMove);
   if (document.querySelector(".slider__dot_active")) {
     let dot = document.querySelector(".slider__dot_active");
     dot.classList.remove("slider__dot_active");
@@ -262,6 +275,8 @@ function autoplay() {
     drawNext(type);
     next.onclick = nextButtonPress;
     prev.onclick = prevButtonPress;
+    // slideContainer.ontouchend = slideMove;
+    slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
   stop = setInterval(autoplay, 5000);
 }

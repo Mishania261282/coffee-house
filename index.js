@@ -145,7 +145,7 @@ function nextButtonPress() {
   stop = setInterval(autoplay, 5000);
 }
 
-function drawNext(step) {
+function drawNext(step) {  
   if (step + 1 >= slidesArray.length) {
     step = 0;
   } else {
@@ -163,7 +163,7 @@ function drawNext(step) {
 
   slide = slidesArray[step];
   slide.style.left = offset * width + "px";
-  slideContainer.prepend(slide);
+  slideContainer.prepend(slide);  
 }
 next.onclick = nextButtonPress;
 
@@ -230,6 +230,9 @@ prev.onclick = prevButtonPress;
 
 // функция автопроигрывания
 function autoplay() {
+  clearInterval(stop);
+  next.onclick = null;
+  prev.onclick = null;
   if (document.querySelector(".slider__dot_active")) {
     let dot = document.querySelector(".slider__dot_active");
     dot.classList.remove("slider__dot_active");
@@ -257,7 +260,10 @@ function autoplay() {
       }
     }
     drawNext(type);
+    next.onclick = nextButtonPress;
+    prev.onclick = prevButtonPress;
   }, 1000);
+  stop = setInterval(autoplay, 5000);
 }
 
 let stop = setInterval(autoplay, 5000);

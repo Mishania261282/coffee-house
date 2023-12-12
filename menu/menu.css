@@ -4,6 +4,7 @@
 
 .coffee-menu .active-line {
     position: relative;
+    cursor: pointer;
 }
 
 .coffee-menu .active-line::after {

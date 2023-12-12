@@ -17,6 +17,15 @@
       document.body.classList.remove("active");
     });
   }
+
+  const burgerCups = document.querySelectorAll(".coffee-menu__title");
+  for (let cup of burgerCups) {
+    cup.addEventListener("click", () => {
+      burger.classList.toggle("burger_active");
+      navigation.classList.toggle("active");
+      document.body.classList.remove("active");
+    });
+  }
 })();
 
 //получил контейнер в который буду вставлять картинки

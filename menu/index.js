@@ -26,6 +26,9 @@
       document.body.classList.remove("active");
     });
   }
+  window.addEventListener("resize", function () {
+    burger.classList.toggle("burger_active");
+  })
 })();
 
 //получил контейнер в который буду вставлять картинки

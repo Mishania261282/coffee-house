@@ -40,18 +40,19 @@ function touchChange(event) {
 }
 // ввел ключ специально чтобы в nextButton и prevButton блокировать автоплэй
 
-function slideMove() {   
-  slideContainer.removeEventListener("touchend", slideMove);  
+function slideMove() {
+  slideContainer.removeEventListener("touchend", slideMove);
   if (change > 0) {
     nextButtonPress();
-  } else {
+  } else if (change < 0) {
     prevButtonPress();
+  } else {
+    return;
   }
 
   setTimeout(() => {
-    slideContainer.addEventListener("touchend", slideMove);    
+    slideContainer.addEventListener("touchend", slideMove);
   }, 1000);
-  
 }
 
 const slides = slideContainer.children;
@@ -88,20 +89,20 @@ const dotsContainer = document.querySelector(".slider__dots");
 const dots = dotsContainer.children;
 const dotsArray = [...dots];
 
-dotsArray.forEach((dot) => {  
+dotsArray.forEach((dot) => {
   dot.onanimationend = handlerMove;
 });
 console.log(dotsArray);
 let images = document.querySelectorAll(".slide__img");
 
 images.forEach((image) => {
-  image.onmouseenter = handlerOver;  
+  image.onmouseenter = handlerOver;
 });
 
-function handlerOver(event) {  
+function handlerOver(event) {
   clearInterval(stop);
 }
-function handlerMove(event) {  
+function handlerMove(event) {
   autoplay();
 }
 
@@ -110,7 +111,7 @@ function nextButtonPress() {
     let dot = document.querySelector(".slider__dot_active");
     dot.classList.remove("slider__dot_active");
   }
-  // остановил автоплэй и заблокировал кнопку  
+  // остановил автоплэй и заблокировал кнопку
   next.onclick = null;
   // *****
 
@@ -137,7 +138,7 @@ function nextButtonPress() {
     drawNext(type);
     // разблокировал кнопку и запустил автоплэй
     next.onclick = nextButtonPress;
-  }, 1000);  
+  }, 1000);
 }
 
 function drawNext(step) {
@@ -168,7 +169,7 @@ function prevButtonPress() {
     dot.classList.remove("slider__dot_active");
   }
 
-  // остановил автоплэй и заблокировал кнопку  
+  // остановил автоплэй и заблокировал кнопку
   prev.onclick = null;
   // *****
 
@@ -194,7 +195,7 @@ function prevButtonPress() {
     drawPrev(type);
     // разблокировал кнопку и запустил автоплэй
     prev.onclick = prevButtonPress;
-  }, 1000);  
+  }, 1000);
 }
 
 function drawPrev(step) {
@@ -220,7 +221,7 @@ function drawPrev(step) {
 prev.onclick = prevButtonPress;
 
 // функция автопроигрывания
-function autoplay() {  
+function autoplay() {
   next.onclick = null;
   prev.onclick = null;
   // slideContainer.ontouchend = null;
@@ -256,6 +257,5 @@ function autoplay() {
     prev.onclick = prevButtonPress;
     // slideContainer.ontouchend = slideMove;
     slideContainer.addEventListener("touchend", slideMove);
-  }, 1000);  
+  }, 1000);
 }
-

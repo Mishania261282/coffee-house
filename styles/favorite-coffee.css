@@ -234,7 +234,7 @@
     }
 }
 
-@media (min-width: 769px) and (hover: none) {
+@media (hover: none) {
     .slider__button_prev:hover {
         border: none;
         background: var(--color-container) url(../assets/icons/arrow-left2.svg) no-repeat center;

@@ -30,9 +30,6 @@ let change;
 slideContainer.addEventListener("touchstart", touchStart);
 slideContainer.addEventListener("touchmove", touchChange);
 slideContainer.addEventListener("touchend", slideMove);
-// slideContainer.ontouchstart = touchStart;
-// slideContainer.ontouchmove = touchChange;
-// slideContainer.ontouchend = slideMove;
 
 function touchStart(event) {
   start = event.touches[0].clientX;
@@ -42,12 +39,9 @@ function touchChange(event) {
   change = start - touch;
 }
 // ввел ключ специально чтобы в nextButton и prevButton блокировать автоплэй
-let isTouch = false;
-function slideMove() {
-  isTouch = true;
-  clearInterval(stop);
-  slideContainer.removeEventListener("touchend", slideMove);
-  // slideContainer.ontouchend = null;
+
+function slideMove() {   
+  slideContainer.removeEventListener("touchend", slideMove);  
   if (change > 0) {
     nextButtonPress();
   } else {
@@ -55,10 +49,9 @@ function slideMove() {
   }
 
   setTimeout(() => {
-    slideContainer.addEventListener("touchend", slideMove);
-    // slideContainer.ontouchend = slideMove;
+    slideContainer.addEventListener("touchend", slideMove);    
   }, 1000);
-  stop = setInterval(autoplay, 5000);
+  
 }
 
 const slides = slideContainer.children;
@@ -94,25 +87,22 @@ drawInit();
 const dotsContainer = document.querySelector(".slider__dots");
 const dots = dotsContainer.children;
 const dotsArray = [...dots];
+
+dotsArray.forEach((dot) => {  
+  dot.onanimationend = handlerMove;
+});
 console.log(dotsArray);
 let images = document.querySelectorAll(".slide__img");
 
 images.forEach((image) => {
-  image.onmouseenter = handlerOver;
-  image.onmouseleave = handlerMove;
+  image.onmouseenter = handlerOver;  
 });
-// next.onmouseenter = handlerOver;
-// next.onmouseleave = handlerMove;
-// prev.onmouseenter = handlerOver;
-// prev.onmouseleave = handlerMove;
 
-function handlerOver(event) {
-  console.log(stop);
+function handlerOver(event) {  
   clearInterval(stop);
 }
-function handlerMove(event) {
-  console.log(stop);
-  stop = setInterval(autoplay, 5000);
+function handlerMove(event) {  
+  autoplay();
 }
 
 function nextButtonPress() {
@@ -120,8 +110,7 @@ function nextButtonPress() {
     let dot = document.querySelector(".slider__dot_active");
     dot.classList.remove("slider__dot_active");
   }
-  // остановил автоплэй и заблокировал кнопку
-  clearInterval(stop);
+  // остановил автоплэй и заблокировал кнопку  
   next.onclick = null;
   // *****
 
@@ -148,11 +137,7 @@ function nextButtonPress() {
     drawNext(type);
     // разблокировал кнопку и запустил автоплэй
     next.onclick = nextButtonPress;
-  }, 1000);
-  if (isTouch === true) {isTouch=false;
-  } else {
-    stop = setInterval(autoplay, 5000);
-  }
+  }, 1000);  
 }
 
 function drawNext(step) {
@@ -183,8 +168,7 @@ function prevButtonPress() {
     dot.classList.remove("slider__dot_active");
   }
 
-  // остановил автоплэй и заблокировал кнопку
-  clearInterval(stop);
+  // остановил автоплэй и заблокировал кнопку  
   prev.onclick = null;
   // *****
 
@@ -210,11 +194,7 @@ function prevButtonPress() {
     drawPrev(type);
     // разблокировал кнопку и запустил автоплэй
     prev.onclick = prevButtonPress;
-  }, 1000);
-  if (isTouch === true) {isTouch=false;
-  } else {
-    stop = setInterval(autoplay, 5000);
-  }
+  }, 1000);  
 }
 
 function drawPrev(step) {
@@ -240,8 +220,7 @@ function drawPrev(step) {
 prev.onclick = prevButtonPress;
 
 // функция автопроигрывания
-function autoplay() {
-  clearInterval(stop);
+function autoplay() {  
   next.onclick = null;
   prev.onclick = null;
   // slideContainer.ontouchend = null;
@@ -277,8 +256,6 @@ function autoplay() {
     prev.onclick = prevButtonPress;
     // slideContainer.ontouchend = slideMove;
     slideContainer.addEventListener("touchend", slideMove);
-  }, 1000);
-  stop = setInterval(autoplay, 5000);
+  }, 1000);  
 }
 
-let stop = setInterval(autoplay, 5000);
